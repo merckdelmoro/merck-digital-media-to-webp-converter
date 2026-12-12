@@ -1,0 +1,1191 @@
+/*
+ * Media to WebP Converter admin screen. Loaded only on Media › Media to WebP.
+ * Every rule is scoped to the plugin's own markup.
+ * Colours follow merckdigital.com: navy and blue.
+ */
+
+.mmwc-app {
+	--navy: #061b36;
+	--ink: #122947;
+	--muted: #54657b;
+	--line: #dbe3ed;
+	--line-strong: #8695a8;
+	--soft: #f3f6fa;
+	--blue: #2563eb;
+	--blue-dark: #1d4fc4;
+	--blue-soft: #eaf1fe;
+	--green: #14734a;
+	--green-soft: #e4f4ec;
+	--amber: #8a5300;
+	--amber-soft: #fdf2dd;
+	--red: #b4232f;
+	--red-soft: #fcebec;
+	--radius: 12px;
+
+	margin-inline-start: -20px;
+	color: var(--ink);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.wrap.mmwc-wrap {
+	margin: 0;
+}
+
+.mmwc-wrap > .notice {
+	margin: 16px 20px 16px 0;
+}
+
+.mmwc-wrap > .wp-header-end {
+	margin: 0;
+}
+
+.mmwc-app *,
+.mmwc-app *::before,
+.mmwc-app *::after {
+	box-sizing: border-box;
+}
+
+.mmwc-app :where(h1, h2, p, ul, li, dl, dd) {
+	margin: 0;
+	padding: 0;
+}
+
+.mmwc-app p {
+	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.mmwc-app h2 {
+	margin: 0;
+	color: var(--ink);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.mmwc-app svg {
+	flex: none;
+}
+
+.mmwc-app :focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.mmwc-inner {
+	max-width: 1160px;
+	margin: 0 auto;
+	padding: 0 28px;
+}
+
+.mmwc-main {
+	display: grid;
+	gap: 20px;
+	padding-top: 28px;
+	padding-bottom: 48px;
+}
+
+.mmwc-main > *,
+.mmwc-columns > * {
+	min-width: 0;
+}
+
+/* Header */
+
+.mmwc-header {
+	background: var(--navy);
+	color: #fff;
+}
+
+.mmwc-header .mmwc-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	justify-content: space-between;
+	gap: 0 32px;
+}
+
+.mmwc-brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 20px 0;
+}
+
+.mmwc-app .mmwc-brand h1 {
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.mmwc-app .mmwc-brand p {
+	color: #a9bad0;
+	font-size: 13px;
+}
+
+.mmwc-tabs {
+	display: flex;
+	gap: 28px;
+}
+
+.mmwc-app .mmwc-tabs a {
+	display: flex;
+	align-items: center;
+	padding: 14px 0 11px;
+	border-bottom: 3px solid transparent;
+	color: #b9c8db;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.mmwc-app .mmwc-tabs a:hover {
+	color: #fff;
+}
+
+.mmwc-app .mmwc-tabs a[aria-current] {
+	border-bottom-color: #4d8dff;
+	color: #fff;
+}
+
+.mmwc-app .mmwc-tabs a:focus-visible {
+	outline-color: #fff;
+	outline-offset: -2px;
+}
+
+/* Cards */
+
+.mmwc-card {
+	padding: 24px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: #fff;
+}
+
+.mmwc-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	align-items: start;
+	gap: 20px;
+}
+
+.mmwc-side {
+	display: grid;
+	gap: 20px;
+}
+
+/* Buttons */
+
+.mmwc-app .mmwc-btn {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 38px;
+	padding: 0 16px;
+	border: 1px solid #c3cfdd;
+	border-radius: 8px;
+	background: #fff;
+	color: var(--ink);
+	font: inherit;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.mmwc-app .mmwc-btn:hover {
+	border-color: var(--line-strong);
+	background: var(--soft);
+}
+
+.mmwc-app .mmwc-btn:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.mmwc-app .mmwc-btn.is-primary {
+	border-color: var(--blue);
+	background: var(--blue);
+	color: #fff;
+}
+
+.mmwc-app .mmwc-btn.is-primary:hover:not(:disabled) {
+	border-color: var(--blue-dark);
+	background: var(--blue-dark);
+}
+
+.mmwc-app .mmwc-btn.is-danger {
+	border-color: var(--red);
+	background: var(--red);
+	color: #fff;
+}
+
+.mmwc-app .mmwc-btn.is-danger:hover {
+	background: #961b26;
+}
+
+.mmwc-app .mmwc-link {
+	margin-top: 14px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--blue);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.mmwc-app .mmwc-link:hover {
+	color: var(--blue-dark);
+	text-decoration: underline;
+}
+
+.mmwc-app .mmwc-icon-btn {
+	display: grid;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--ink);
+	cursor: pointer;
+	place-items: center;
+}
+
+.mmwc-app .mmwc-icon-btn:hover:not(:disabled) {
+	background: var(--soft);
+}
+
+.mmwc-app .mmwc-icon-btn:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.mmwc-spinner {
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentcolor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: mmwc-spin 0.8s linear infinite;
+}
+
+@keyframes mmwc-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Notices and badges */
+
+.mmwc-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px;
+	border-radius: 10px;
+	background: var(--blue-soft);
+}
+
+.mmwc-notice > svg {
+	margin-top: 1px;
+	color: var(--blue);
+}
+
+.mmwc-notice-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.mmwc-notice-text strong {
+	display: block;
+	font-weight: 600;
+}
+
+.mmwc-notice .mmwc-btn {
+	align-self: center;
+}
+
+.mmwc-notice.is-success {
+	background: var(--green-soft);
+}
+
+.mmwc-notice.is-success > svg {
+	color: var(--green);
+}
+
+.mmwc-notice.is-warning {
+	background: var(--amber-soft);
+}
+
+.mmwc-notice.is-warning > svg {
+	color: var(--amber);
+}
+
+.mmwc-notice.is-error {
+	background: var(--red-soft);
+}
+
+.mmwc-notice.is-error > svg {
+	color: var(--red);
+}
+
+.mmwc-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 99px;
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.mmwc-badge.is-good {
+	background: var(--green-soft);
+	color: var(--green);
+}
+
+.mmwc-badge.is-warning {
+	background: var(--amber-soft);
+	color: var(--amber);
+}
+
+/* Overview: savings */
+
+.mmwc-hero {
+	display: grid;
+	gap: 28px;
+	padding: 32px;
+}
+
+.mmwc-hero-main {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px 32px;
+}
+
+.mmwc-hero-main > div {
+	flex: 1 1 300px;
+}
+
+.mmwc-hero-main > .mmwc-hero-actions {
+	display: flex;
+	flex: 0 1 auto;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.mmwc-app .mmwc-hero h2 {
+	font-size: 32px;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+.mmwc-app .mmwc-hero-main p {
+	max-width: 85ch;
+	margin-top: 8px;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.mmwc-app .mmwc-hero-main .mmwc-btn {
+	min-height: 44px;
+	padding: 0 22px;
+	font-size: 15px;
+}
+
+.mmwc-bars {
+	display: grid;
+	gap: 10px;
+}
+
+.mmwc-bar {
+	display: grid;
+	grid-template-columns: 76px minmax(0, 1fr);
+	align-items: center;
+}
+
+.mmwc-bar dt {
+	color: var(--muted);
+}
+
+.mmwc-bar dd {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.mmwc-bar-track {
+	flex: 1;
+	height: 22px;
+}
+
+.mmwc-bar-track > span {
+	display: block;
+	min-width: 4px;
+	height: 100%;
+	border-radius: 5px;
+	background: #b7c5d6;
+	transition: width 0.5s ease-out;
+}
+
+.mmwc-bar.is-webp .mmwc-bar-track > span {
+	background: var(--blue);
+}
+
+.mmwc-bar-value {
+	min-width: 70px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	text-align: end;
+}
+
+.mmwc-progress-track {
+	overflow: hidden;
+	height: 12px;
+	border-radius: 99px;
+	background: #e3eaf3;
+}
+
+.mmwc-progress-track > span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--blue);
+	transition: width 0.3s ease-out;
+}
+
+.mmwc-progress-track.is-scanning > span {
+	width: 30%;
+	animation: mmwc-scan 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes mmwc-scan {
+
+	to {
+		transform: translateX(233%);
+	}
+}
+
+.mmwc-progress-text {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 20px;
+	margin-top: 10px;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.mmwc-progress-text > :first-child {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+/* Overview: activity and summaries */
+
+.mmwc-thumb {
+	display: grid;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 7px;
+	background: var(--soft);
+	color: var(--line-strong);
+	object-fit: cover;
+	place-items: center;
+}
+
+.mmwc-app .mmwc-log {
+	overflow: auto;
+	max-height: 440px;
+	margin: 12px -12px -8px;
+	padding: 0 12px;
+}
+
+.mmwc-log li {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 10px 0;
+	border-top: 1px solid var(--line);
+}
+
+.mmwc-log li:first-child {
+	border-top: 0;
+}
+
+.mmwc-log-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.mmwc-log-text strong,
+.mmwc-log-text span {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mmwc-log-text strong {
+	font-weight: 500;
+}
+
+.mmwc-log-text span {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.mmwc-log .is-error .mmwc-thumb {
+	background: var(--red-soft);
+	color: var(--red);
+}
+
+.mmwc-log .is-error .mmwc-log-text span {
+	color: var(--red);
+	white-space: normal;
+}
+
+.mmwc-empty {
+	display: grid;
+	justify-items: center;
+	gap: 10px;
+	padding: 48px 20px;
+	color: var(--muted);
+	text-align: center;
+}
+
+.mmwc-empty svg {
+	color: var(--line-strong);
+}
+
+.mmwc-app .mmwc-list {
+	margin-top: 10px;
+}
+
+.mmwc-list > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 9px 0;
+	border-top: 1px solid var(--line);
+}
+
+.mmwc-list > div:first-child {
+	border-top: 0;
+}
+
+.mmwc-list dt {
+	color: var(--muted);
+}
+
+.mmwc-list dd {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	text-align: end;
+}
+
+/* Images */
+
+.mmwc-images {
+	display: grid;
+	gap: 16px;
+}
+
+.mmwc-images > * {
+	min-width: 0;
+}
+
+.mmwc-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.mmwc-segments {
+	display: inline-flex;
+	padding: 3px;
+	border-radius: 9px;
+	background: #e9eef5;
+}
+
+.mmwc-app .mmwc-segments button {
+	min-height: 34px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 7px;
+	background: none;
+	color: var(--muted);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.mmwc-app .mmwc-segments button:hover {
+	color: var(--ink);
+}
+
+.mmwc-app .mmwc-segments button[aria-pressed="true"] {
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(6, 27, 54, 0.16);
+	color: var(--ink);
+}
+
+.mmwc-search {
+	position: relative;
+	flex: 0 1 280px;
+}
+
+.mmwc-search svg {
+	position: absolute;
+	top: 12px;
+	inset-inline-start: 12px;
+	color: var(--muted);
+}
+
+.mmwc-app .mmwc-search input {
+	width: 100%;
+	min-height: 40px;
+	margin: 0;
+	padding: 0 12px;
+	padding-inline-start: 36px;
+	border: 1px solid #c3cfdd;
+	border-radius: 8px;
+	color: var(--ink);
+	font-size: 14px;
+}
+
+.mmwc-app .mmwc-search input:focus {
+	border-color: var(--blue);
+	box-shadow: 0 0 0 1px var(--blue);
+	outline: 0;
+}
+
+.mmwc-rows {
+	transition: opacity 0.15s;
+}
+
+.mmwc-rows.is-loading {
+	opacity: 0.5;
+}
+
+.mmwc-row {
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr) auto 130px;
+	align-items: center;
+	gap: 4px 16px;
+	padding: 12px 0;
+	border-top: 1px solid var(--line);
+}
+
+.mmwc-row-name > * {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mmwc-app .mmwc-row-name a,
+.mmwc-row-name strong {
+	color: var(--ink);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.mmwc-app .mmwc-row-name a:hover {
+	color: var(--blue);
+	text-decoration: underline;
+}
+
+.mmwc-row-name span {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.mmwc-row-name .mmwc-row-error {
+	color: var(--red);
+	white-space: normal;
+}
+
+.mmwc-row-size {
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.mmwc-row-size > * {
+	display: block;
+}
+
+.mmwc-row-size small {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.mmwc-row-action {
+	text-align: end;
+}
+
+.mmwc-pager {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.mmwc-pager > div {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+/* Settings */
+
+.mmwc-settings {
+	display: grid;
+	gap: 20px;
+}
+
+.mmwc-fieldset {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.mmwc-setting {
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	gap: 20px 48px;
+	padding: 28px;
+}
+
+.mmwc-app .mmwc-setting-head p {
+	margin-top: 4px;
+	color: var(--muted);
+}
+
+.mmwc-quality-row {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.mmwc-quality output {
+	min-width: 52px;
+	font-size: 26px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 1;
+	text-align: end;
+}
+
+.mmwc-app .mmwc-quality p {
+	margin-top: 10px;
+	color: var(--muted);
+}
+
+.mmwc-app input[type="range"] {
+	flex: 1;
+	min-width: 0;
+	height: 24px;
+	margin: 0;
+	background: none;
+	appearance: none;
+	cursor: pointer;
+}
+
+.mmwc-app input[type="range"]::-webkit-slider-runnable-track {
+	height: 6px;
+	border-radius: 99px;
+	background: linear-gradient(to right, var(--blue) var(--fill), #dbe3ed var(--fill));
+}
+
+.mmwc-app input[type="range"]::-moz-range-track {
+	height: 6px;
+	border-radius: 99px;
+	background: #dbe3ed;
+}
+
+.mmwc-app input[type="range"]::-moz-range-progress {
+	height: 6px;
+	border-radius: 99px;
+	background: var(--blue);
+}
+
+.mmwc-app input[type="range"]::-webkit-slider-thumb {
+	width: 22px;
+	height: 22px;
+	margin-top: -8px;
+	border: 2px solid var(--blue);
+	border-radius: 50%;
+	background: #fff;
+	appearance: none;
+}
+
+.mmwc-app input[type="range"]::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--blue);
+	border-radius: 50%;
+	background: #fff;
+}
+
+.mmwc-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 14px 0;
+	border-top: 1px solid var(--line);
+	cursor: pointer;
+}
+
+.mmwc-toggle:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.mmwc-toggle:last-child {
+	padding-bottom: 0;
+}
+
+.mmwc-toggle strong,
+.mmwc-choice strong {
+	display: block;
+	font-weight: 500;
+}
+
+.mmwc-toggle-text > span,
+.mmwc-choice span > span {
+	color: var(--muted);
+}
+
+.mmwc-app .mmwc-toggle input {
+	position: relative;
+	flex: none;
+	width: 42px;
+	min-width: 42px;
+	height: 24px;
+	margin: 0;
+	border: 0;
+	border-radius: 99px;
+	background: var(--line-strong);
+	box-shadow: none;
+	appearance: none;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+
+.mmwc-app .mmwc-toggle input::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	float: none;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border-radius: 50%;
+	background: #fff;
+	inset-inline-start: 3px;
+	transition: inset-inline-start 0.15s;
+}
+
+.mmwc-app .mmwc-toggle input:checked {
+	background: var(--blue);
+}
+
+.mmwc-app .mmwc-toggle input:checked::before {
+	inset-inline-start: 21px;
+}
+
+.mmwc-choices {
+	display: grid;
+	gap: 10px;
+}
+
+.mmwc-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	cursor: pointer;
+	transition: border-color 0.15s, background-color 0.15s;
+}
+
+.mmwc-choice:hover {
+	border-color: var(--line-strong);
+}
+
+.mmwc-choice:has(input:checked) {
+	border-color: var(--blue);
+	background: var(--blue-soft);
+}
+
+.mmwc-app .mmwc-choice input {
+	flex: none;
+	width: 18px;
+	min-width: 18px;
+	height: 18px;
+	margin: 2px 0 0;
+	border: 2px solid var(--line-strong);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: none;
+	appearance: none;
+}
+
+.mmwc-app .mmwc-choice input:checked {
+	border: 5px solid var(--blue);
+}
+
+.mmwc-app .mmwc-choice input::before {
+	content: none;
+}
+
+.mmwc-fieldset:disabled .mmwc-card {
+	opacity: 0.6;
+}
+
+.mmwc-savebar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 24px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: #fff;
+}
+
+.mmwc-savebar > span {
+	flex: 1;
+	color: var(--muted);
+}
+
+.mmwc-savebar.is-dirty {
+	position: sticky;
+	z-index: 5;
+	bottom: 16px;
+	box-shadow: 0 8px 24px -8px rgba(6, 27, 54, 0.28);
+}
+
+.mmwc-savebar.is-dirty > span {
+	color: var(--ink);
+	font-weight: 500;
+}
+
+.mmwc-dialog {
+	width: min(460px, calc(100vw - 32px));
+	padding: 28px;
+	border: 0;
+	border-radius: 14px;
+	box-shadow: 0 24px 64px -12px rgba(6, 27, 54, 0.5);
+	color: var(--ink);
+}
+
+.mmwc-dialog::backdrop {
+	background: rgba(6, 27, 54, 0.55);
+}
+
+.mmwc-app .mmwc-dialog h2 {
+	font-size: 20px;
+}
+
+.mmwc-app .mmwc-dialog p {
+	margin-top: 10px;
+}
+
+.mmwc-dialog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 24px;
+}
+
+/* Loading */
+
+.mmwc-skeleton {
+	display: grid;
+	gap: 14px;
+}
+
+.mmwc-skeleton i {
+	display: block;
+	height: 18px;
+	border-radius: 7px;
+	background: #e9eef5;
+	animation: mmwc-pulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes mmwc-pulse {
+
+	to {
+		opacity: 0.5;
+	}
+}
+
+/* Smaller screens. WordPress reduces its own side padding below 782px. */
+
+@media (max-width: 1100px) {
+
+	.mmwc-columns,
+	.mmwc-setting {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mmwc-side {
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	}
+}
+
+@media (max-width: 782px) {
+
+	.mmwc-app {
+		margin-inline-start: -10px;
+	}
+
+	.mmwc-inner {
+		padding: 0 16px;
+	}
+
+	.mmwc-main {
+		gap: 16px;
+		padding-top: 16px;
+	}
+
+	.mmwc-brand {
+		padding: 16px 0 6px;
+	}
+
+	.mmwc-header .mmwc-inner {
+		flex-direction: column;
+	}
+
+	.mmwc-card,
+	.mmwc-hero,
+	.mmwc-setting {
+		padding: 20px;
+	}
+
+	.mmwc-app .mmwc-hero h2 {
+		font-size: 26px;
+	}
+
+	.mmwc-hero-main > .mmwc-hero-actions {
+		flex-basis: 100%;
+	}
+
+	.mmwc-app .mmwc-hero-main .mmwc-btn {
+		width: 100%;
+	}
+
+	.mmwc-app .mmwc-btn,
+	.mmwc-app .mmwc-icon-btn {
+		min-height: 44px;
+	}
+
+	.mmwc-app .mmwc-icon-btn {
+		width: 44px;
+	}
+
+	.mmwc-search {
+		flex: 1 1 100%;
+	}
+
+	.mmwc-search svg {
+		top: 14px;
+	}
+
+	.mmwc-app .mmwc-search input {
+		min-height: 44px;
+		font-size: 16px;
+	}
+
+	.mmwc-segments {
+		flex: 1;
+	}
+
+	.mmwc-app .mmwc-segments button {
+		flex: 1;
+		min-height: 40px;
+	}
+
+	.mmwc-row {
+		grid-template-columns: 44px minmax(0, 1fr) auto;
+	}
+
+	.mmwc-row-size {
+		display: flex;
+		grid-row: 2;
+		grid-column: 2;
+		gap: 10px;
+		font-size: 13px;
+		text-align: start;
+	}
+
+	.mmwc-row-action {
+		grid-row: 1 / span 2;
+		grid-column: 3;
+	}
+
+	.mmwc-notice {
+		flex-wrap: wrap;
+	}
+
+	.mmwc-notice-text {
+		flex-basis: calc(100% - 40px);
+	}
+
+	.mmwc-notice .mmwc-btn {
+		width: 100%;
+	}
+
+	.mmwc-savebar {
+		flex-wrap: wrap;
+		padding: 14px 16px;
+	}
+
+	.mmwc-savebar > span {
+		flex-basis: 100%;
+	}
+
+	.mmwc-savebar .mmwc-btn {
+		flex: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mmwc-app *,
+	.mmwc-app *::before {
+		transition: none !important;
+	}
+
+	.mmwc-skeleton i,
+	.mmwc-progress-track.is-scanning > span {
+		animation: none;
+	}
+}

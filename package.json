@@ -1,0 +1,31 @@
+{
+	"name": "merck-digital-media-to-webp-converter",
+	"version": "2.1.0",
+	"private": true,
+	"description": "Merck Digital - Media to WebP Converter: converts Media Library images to WebP, with a React admin screen.",
+	"license": "GPL-2.0-or-later",
+	"author": "Merck del Moro",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"typecheck": "tsc --noEmit",
+		"test": "node --test tests/*.test.ts",
+		"lint:css": "wp-scripts lint-style \"src/**/*.css\"",
+		"plugin-zip": "npm run build && node tools/plugin-zip.mjs"
+	},
+	"devDependencies": {
+		"@types/react": "^18.3.12",
+		"@types/react-dom": "^18.3.1",
+		"@wordpress/api-fetch": "^8.3.0",
+		"@wordpress/element": "^10.3.0",
+		"@wordpress/i18n": "^7.3.0",
+		"@wordpress/scripts": "^37.3.0",
+		"adm-zip": "^0.6.1",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"typescript": "^5.9.0"
+	},
+	"engines": {
+		"node": ">=22.22.2"
+	}
+}

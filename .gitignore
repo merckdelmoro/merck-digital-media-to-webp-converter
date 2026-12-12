@@ -1,0 +1,4 @@
+node_modules/
+*.zip
+*.log
+_v1-backup/
