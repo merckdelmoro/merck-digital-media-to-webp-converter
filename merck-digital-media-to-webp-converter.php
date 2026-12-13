@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name:       Merck Digital - Media to WebP Converter
+ * Plugin URI:        https://wordpress.org/plugins/merck-digital-media-to-webp-converter/
  * Description:       Converts Media Library images to WebP: in bulk, one by one, or automatically on upload, with optional replacement of the originals.
  * Version:           2.1.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
- * Author:            Merck del Moro
- * Author URI:        https://merckdigital.com/
+ * Author:            merckdelmoro
+ * Author URI:        https://profiles.wordpress.org/merckdelmoro/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       merck-digital-media-to-webp-converter

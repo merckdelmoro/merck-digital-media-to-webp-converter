@@ -40,4 +40,4 @@ export type ImageItem = {
 export type ImagePage = { images: ImageItem[]; total: number; totalPages: number };
 export type ImageView = 'pending' | 'converted';
 
-export type AdminEnv = { version: string; supported: boolean; settings: Settings; uploadUrl: string };
+export type AdminEnv = { version: string; supported: boolean; settings: Settings; uploadUrl: string; donateUrl: string };

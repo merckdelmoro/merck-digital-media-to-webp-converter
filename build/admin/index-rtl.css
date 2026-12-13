@@ -175,9 +175,14 @@
 	gap: 20px;
 }
 
+.mmwc-primary,
 .mmwc-side {
 	display: grid;
 	gap: 20px;
+}
+
+.mmwc-primary > * {
+	min-width: 0;
 }
 
 /* Buttons */
@@ -597,6 +602,55 @@
 	font-variant-numeric: tabular-nums;
 	font-weight: 600;
 	text-align: end;
+}
+
+/* Overview: donate */
+
+.mmwc-support {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	border-color: var(--navy);
+	background: var(--navy);
+	color: #fff;
+}
+
+.mmwc-support-icon {
+	display: grid;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.1);
+	color: #8fb6ff;
+	place-items: center;
+}
+
+.mmwc-support-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.mmwc-app .mmwc-support h2 {
+	color: #fff;
+}
+
+.mmwc-app .mmwc-support p {
+	margin-top: 2px;
+	color: #b9c8db;
+}
+
+.mmwc-app .mmwc-support .mmwc-btn {
+	border-color: #fff;
+}
+
+.mmwc-app .mmwc-support .mmwc-btn:hover {
+	border-color: #dce8fd;
+	background: #dce8fd;
+}
+
+.mmwc-app .mmwc-support .mmwc-btn:focus-visible {
+	outline-color: #fff;
 }
 
 /* Images */
@@ -1056,6 +1110,15 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
+	/* One column: the donate card moves below the summaries. */
+	.mmwc-primary {
+		display: contents;
+	}
+
+	.mmwc-support {
+		order: 1;
+	}
+
 	.mmwc-side {
 		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 	}
@@ -1149,6 +1212,18 @@
 	.mmwc-row-action {
 		grid-row: 1 / span 2;
 		grid-column: 3;
+	}
+
+	.mmwc-support {
+		flex-wrap: wrap;
+	}
+
+	.mmwc-support-text {
+		flex-basis: calc(100% - 60px);
+	}
+
+	.mmwc-support .mmwc-btn {
+		width: 100%;
 	}
 
 	.mmwc-notice {

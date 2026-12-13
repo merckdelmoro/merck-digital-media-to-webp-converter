@@ -11,6 +11,7 @@ export const env: AdminEnv = window.mmwcAdmin ?? {
 	version: '',
 	supported: true,
 	uploadUrl: '',
+	donateUrl: '',
 	settings: { quality: 82, auto_convert: true, convert_thumbnails: true, replace_original: false, delete_original: false },
 };
 

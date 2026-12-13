@@ -44,6 +44,7 @@ const env = window.mmwcAdmin ?? {
   version: '',
   supported: true,
   uploadUrl: '',
+  donateUrl: '',
   settings: {
     quality: 82,
     auto_convert: true,
@@ -132,7 +133,9 @@ const ICONS = {
   image: 'M4 5h16v14H4zM4 16l4.5-4.5L13 16l2.5-2.5L20 18M15.5 9.5v.01',
   search: 'M20 20l-4.5-4.5M17.5 10.75a6.75 6.75 0 11-13.5 0 6.75 6.75 0 0113.5 0z',
   prev: 'M14.5 6l-6 6 6 6',
-  next: 'M9.5 6l6 6-6 6'
+  next: 'M9.5 6l6 6-6 6',
+  heart: 'M12 20s-7.5-4.6-9-9.2C2 7.6 4.2 5 7 5c2.1 0 3.9 1.1 5 3 1.1-1.9 2.9-3 5-3 2.8 0 5 2.6 4 5.8-1.5 4.6-9 9.2-9 9.2z',
+  external: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5'
 };
 function Icon({
   name,
@@ -705,8 +708,13 @@ function OverviewTab(props) {
       children: (0,external_wp_i18n_namespaceObject.__)('WebP copies are saved next to your originals, but your site does not use them yet.', 'merck-digital-media-to-webp-converter')
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
       className: "mmwc-columns",
-      children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Activity, {
-        run: run
+      children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
+        className: "mmwc-primary",
+        children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Activity, {
+          run: run
+        }), env.donateUrl && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(SupportCard, {
+          url: env.donateUrl
+        })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         className: "mmwc-side",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(LibrarySummary, {
@@ -961,6 +969,39 @@ function Activity({
           percent: savedPercent(image.originalBytes, image.webpBytes)
         })]
       }, id))
+    })]
+  });
+}
+function SupportCard({
+  url
+}) {
+  return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("section", {
+    className: "mmwc-card mmwc-support",
+    children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
+      className: "mmwc-support-icon",
+      children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
+        name: "heart",
+        size: 22
+      })
+    }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
+      className: "mmwc-support-text",
+      children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
+        children: (0,external_wp_i18n_namespaceObject.__)('Support this plugin', 'merck-digital-media-to-webp-converter')
+      }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
+        children: (0,external_wp_i18n_namespaceObject.__)('Media to WebP Converter is free. A donation helps keep it updated.', 'merck-digital-media-to-webp-converter')
+      })]
+    }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("a", {
+      className: "mmwc-btn",
+      href: url,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      children: [(0,external_wp_i18n_namespaceObject.__)('Donate with PayPal', 'merck-digital-media-to-webp-converter'), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
+        name: "external",
+        size: 16
+      }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
+        className: "screen-reader-text",
+        children: (0,external_wp_i18n_namespaceObject.__)('(opens in a new tab)', 'merck-digital-media-to-webp-converter')
+      })]
     })]
   });
 }

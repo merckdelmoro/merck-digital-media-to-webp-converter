@@ -1,4 +1,6 @@
 === Merck Digital - Media to WebP Converter ===
+Contributors: merckdelmoro
+Donate link: https://paypal.me/MDelMoro
 Tags: webp, images, optimization, media library, performance
 Requires at least: 6.6
 Tested up to: 7.2

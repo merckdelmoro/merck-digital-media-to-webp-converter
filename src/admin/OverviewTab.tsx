@@ -49,7 +49,10 @@ export function OverviewTab(props: Props) {
 			)}
 
 			<div className="mmwc-columns">
-				<Activity run={run} />
+				<div className="mmwc-primary">
+					<Activity run={run} />
+					{env.donateUrl && <SupportCard url={env.donateUrl} />}
+				</div>
 				<div className="mmwc-side">
 					<LibrarySummary overview={overview} />
 					<SettingsSummary settings={settings} onOpenSettings={onOpenSettings} />
@@ -264,6 +267,23 @@ function Activity({ run }: { run: BulkRun }) {
 					))}
 				</ul>
 			)}
+		</section>
+	);
+}
+
+function SupportCard({ url }: { url: string }) {
+	return (
+		<section className="mmwc-card mmwc-support">
+			<span className="mmwc-support-icon"><Icon name="heart" size={22} /></span>
+			<div className="mmwc-support-text">
+				<h2>{__('Support this plugin', 'merck-digital-media-to-webp-converter')}</h2>
+				<p>{__('Media to WebP Converter is free. A donation helps keep it updated.', 'merck-digital-media-to-webp-converter')}</p>
+			</div>
+			<a className="mmwc-btn" href={url} target="_blank" rel="noopener noreferrer">
+				{__('Donate with PayPal', 'merck-digital-media-to-webp-converter')}
+				<Icon name="external" size={16} />
+				<span className="screen-reader-text">{__('(opens in a new tab)', 'merck-digital-media-to-webp-converter')}</span>
+			</a>
 		</section>
 	);
 }

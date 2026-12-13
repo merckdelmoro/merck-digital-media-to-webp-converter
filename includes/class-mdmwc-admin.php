@@ -16,6 +16,8 @@ class MDMWC_Admin {
 
 	const PAGE = 'merck-digital-media-to-webp-converter';
 
+	const DONATE_URL = 'https://paypal.me/MDelMoro';
+
 	/**
 	 * Settings.
 	 *
@@ -62,6 +64,25 @@ class MDMWC_Admin {
 	}
 
 	/**
+	 * Adds the Donate link to the plugin's row on the Plugins screen.
+	 *
+	 * @param string[] $links Links shown below the plugin's description.
+	 * @param string   $file  Plugin file, relative to the plugins folder.
+	 * @return string[]
+	 */
+	public function add_row_meta( $links, $file ) {
+		if ( plugin_basename( MDMWC_FILE ) === $file ) {
+			$links[] = sprintf(
+				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+				esc_url( self::DONATE_URL ),
+				esc_html__( 'Donate', 'merck-digital-media-to-webp-converter' )
+			);
+		}
+
+		return $links;
+	}
+
+	/**
 	 * Loads the app, on its own screen only.
 	 *
 	 * @param string $hook Hook suffix of the current screen.
@@ -85,6 +106,7 @@ class MDMWC_Admin {
 			'supported' => $this->converter->is_supported(),
 			'settings'  => $this->settings->get(),
 			'uploadUrl' => admin_url( 'media-new.php' ),
+			'donateUrl' => self::DONATE_URL,
 		);
 
 		wp_add_inline_script( 'mmwc-admin', 'window.mmwcAdmin = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );

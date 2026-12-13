@@ -11,6 +11,8 @@ const ICONS = {
 	search: 'M20 20l-4.5-4.5M17.5 10.75a6.75 6.75 0 11-13.5 0 6.75 6.75 0 0113.5 0z',
 	prev: 'M14.5 6l-6 6 6 6',
 	next: 'M9.5 6l6 6-6 6',
+	heart: 'M12 20s-7.5-4.6-9-9.2C2 7.6 4.2 5 7 5c2.1 0 3.9 1.1 5 3 1.1-1.9 2.9-3 5-3 2.8 0 5 2.6 4 5.8-1.5 4.6-9 9.2-9 9.2z',
+	external: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
 };
 
 export function Icon({ name, size = 18 }: { name: keyof typeof ICONS; size?: number }) {

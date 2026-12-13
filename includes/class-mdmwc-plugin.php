@@ -48,6 +48,7 @@ class MDMWC_Plugin {
 		add_action( 'rest_api_init', array( $rest, 'register_routes' ) );
 		add_action( 'admin_menu', array( $admin, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $admin, 'enqueue_assets' ) );
+		add_filter( 'plugin_row_meta', array( $admin, 'add_row_meta' ), 10, 2 );
 
 		add_filter( 'wp_generate_attachment_metadata', array( $converter, 'convert_on_upload' ), 20, 2 );
 		add_action( 'delete_attachment', array( $converter, 'delete_generated_files' ) );
