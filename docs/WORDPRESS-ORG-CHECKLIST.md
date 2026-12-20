@@ -13,7 +13,7 @@ Written 21 December 2026 for version 2.2.0, slug `merck-del-moro-media-to-webp`.
 | Plugin URI | `https://wordpress.org/plugins/merck-del-moro-media-to-webp/` | Works only after approval |
 
 - **"wp" is not allowed anywhere in a slug.** The first choice, `mdwp-media-to-webp`, failed Plugin Check with `trademarked_term`: the slug "contains the restricted term "wp" which cannot be used at all in your plugin slug". Other restricted terms include "wordpress", "woocommerce" and brand names such as "google" or "elementor".
-- **WordPress.org makes the slug from the Plugin Name**, and the uploader requires the text domain to match it. `mdm-media-to-webp` was tried first: the upload failed with `WordPress.WP.I18n.TextDomainMismatch` ("Expected 'merck-del-moro-media-to-webp' but got 'mdm-media-to-webp'") on every translated string, plus a `textdomain_mismatch` warning on the header. A different slug would need a different Plugin Name. A slug cannot be changed after approval.
+- **WordPress.org makes the slug from the Plugin Name**, and the uploader requires the text domain to match it. `mdm-media-to-webp` was tried next: the upload failed with `WordPress.WP.I18n.TextDomainMismatch` ("Expected 'merck-del-moro-media-to-webp' but got 'mdm-media-to-webp'") on every translated string, plus a `textdomain_mismatch` warning on the header. A different slug would need a different Plugin Name. A slug cannot be changed after approval.
 - **"Merck" is a well-known trademark** (the pharmaceutical companies). Scene Slider was approved as "Merck Del Moro - ...", so the same pattern should pass. If a reviewer asks, reply that Merck Del Moro is your own name and the plugin has no connection to the pharmaceutical companies.
 - Never start the name with someone else's brand. "WebP" is a file format, which is fine.
 
@@ -30,7 +30,7 @@ Guideline 4: reviewers must be able to read and rebuild every compiled file. Sce
 | Rule | This plugin |
 | --- | --- |
 | Unique prefix of at least 4 characters on every global (functions, classes, constants, options, meta, REST namespace, script handles) | PHP: `MDWP_`, `mdwp_`. Data: `mmwc_settings`, `_mmwc_*`, `mmwc/v1` (kept so older installs keep their data). Script handle `mdwp-admin`. |
-| `if ( ! defined( 'ABSPATH' ) ) exit;` at the top of every PHP file | Done |
+| `if ( ! defined( 'ABSPATH' ) ) exit;` at the top of every PHP file | Done in the main file and all of `includes/`. The generated `build/admin/index.asset.php` only returns an array and has no check; Plugin Check does not flag it. If a reviewer does, add the check to that file after each build. |
 | Escape all output, sanitise all input, check capabilities and nonces | REST routes require `manage_options`; WordPress' REST nonce; arguments validated by schema; `MDWP_Settings::sanitize()` |
 | Use WordPress functions for files (`wp_delete_file`, not `unlink`) | Done. One `rename()` is kept on purpose (atomic replace), with a `phpcs:ignore` that says why. |
 | No remote calls, tracking or ads; no files loaded from other sites | None. The PayPal donate link opens only when clicked; the readme says so under "Privacy". |
@@ -68,7 +68,7 @@ In Playground, pages may return a "critical error" for a few seconds after a che
 
 ## 6. Submitting
 
-1. Sign in at wordpress.org as `merckdelmoro`, with two-factor authentication on (WordPress.org requires it for plugin authors).
+1. Sign in at wordpress.org as `merckdelmoro`. Turn on two-factor authentication: WordPress.org requires it for accounts that can commit to plugins.
 2. Upload `merck-del-moro-media-to-webp.zip` on https://wordpress.org/plugins/developers/add/. Only one plugin of yours can be in review at a time.
 3. Do not ask for a different slug in "Additional Information": the name already gives `merck-del-moro-media-to-webp`.
 4. Answer every review email **in the same thread**, after uploading the fixed zip from the plugin's "Add your plugin" page. Say what changed, briefly.

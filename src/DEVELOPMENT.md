@@ -29,5 +29,5 @@ The admin screen (Media › Media to WebP) is a React and TypeScript app on Word
 - `delete_original` only works with `replace_original`. `MDWP_Settings::sanitize()` enforces this.
 - WebP files are named in the attachment's `_mmwc_conversion` record. Never assume `photo.webp` belongs to `photo.jpg`.
 - Version 1 saved only `_mmwc_webp_file`. `known_files()` and `get_sizes()` support those images.
-- The option, post meta, REST namespace and CSS classes keep the `mmwc` prefix from version 1, so upgrades keep their data. PHP classes, constants and functions use `mdwp` (2.0 to 2.1 used `mdmwc`), so an older copy and this one can be active together without a crash; `mdwp_older_copy_active()` then pauses this one.
+- The option, post meta and CSS classes keep the `mmwc` prefix from version 1, and the REST namespace keeps `mmwc/v1` from 2.0, so upgrades keep their data. PHP classes, constants and functions use `mdwp` (2.0 to 2.1 used `mdmwc`), so an older copy and this one can be active together without a crash; `mdwp_older_copy_active()` then pauses this one.
 - The zip ships `src/` and the build tools next to `build/` (WordPress.org guideline 4). `tools/plugin-zip.mjs` lists what goes in.

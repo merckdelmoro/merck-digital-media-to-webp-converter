@@ -33,7 +33,7 @@ The server needs WebP support in the GD or Imagick PHP extension.
 
 = Privacy =
 
-Merck Del Moro - Media to WebP does not collect any data, set cookies, or contact any external service. Images are converted on your own server. The only outside address in the plugin is the optional PayPal donate link, which opens only when you click it.
+Merck Del Moro - Media to WebP does not collect any data, set cookies, or contact any external service. Images are converted on your own server. The only external link the plugin adds is the optional PayPal donate link, which opens only when you click it.
 
 == Installation ==
 

@@ -22,14 +22,14 @@ A WordPress plugin that converts Media Library JPG and PNG images to WebP: in bu
 - **readme.txt:** new name, `Stable tag: 2.2.0`, "Privacy" section, new installation text, 2.2.0 changelog, "Upgrade Notice".
 - **Other changed files:** `package.json` and its lock file (name, 2.2.0), `LICENSE.txt` (first line), `src/admin/*` (text domain, "by Merck Del Moro", header "Media to WebP", `window.mdwpAdmin`), `src/admin/admin.css` (comment no longer names merckdigital.com), `src/DEVELOPMENT.md`, `webpack.config.js` (comment), `build/admin/*` (rebuilt).
 - `merck-del-moro-media-to-webp.zip` (33 files, 212 KB) is built from this state. Git ignores it. An older `mdm-media-to-webp.zip` may also be in the folder: do not upload it. The old `merck-digital-media-to-webp-converter.zip` is still in the folder.
-- **Git:** the first rename (`mdm-media-to-webp`) is commit `d85776a`, pushed to GitHub `main`. The switch to `merck-del-moro-media-to-webp` is not committed yet. The GitHub repository still has the old name.
+- **Git:** the first rename (`mdm-media-to-webp`) is commit `d85776a`; the switch to `merck-del-moro-media-to-webp` is commit `185d3af`. Both are on GitHub `main`. The local branches `rename-mdm-media-to-webp` and `slug-merck-del-moro-media-to-webp` hold the same commits and can be deleted. The GitHub repository still has the old name.
 
 ### Before 21 December 2026
 
-- 2.1.0 is on GitHub `main`, including the donate links (commit `a16760b`). It is not published on WordPress.org.
+- 2.1.0 was on GitHub `main`, including the donate links (commit `a16760b`). It was never published on WordPress.org.
 - `merck-digital-media-to-webp-converter.zip` in the project folder was built from that commit. Git ignores it.
 - `docs/screenshots/` has 28 demo screenshots (11 MB). They are only on the development computer: not committed, and not in the plugin zip.
-- `.wordpress-org/` holds the WordPress.org directory icon: `icon.svg` (source), `icon-128x128.png` and `icon-256x256.png`. Not committed yet. The plugin zip leaves it out, because `tools/plugin-zip.mjs` ships only the files it lists.
+- `.wordpress-org/` holds the WordPress.org directory icon: `icon.svg` (source), `icon-128x128.png` and `icon-256x256.png`. Committed on 21 December 2026 (`d85776a`). The plugin zip leaves it out, because `tools/plugin-zip.mjs` ships only the files it lists.
 - `_v1-backup/` holds the version 1 code. It is also local only, and can be deleted once version 2 is proven on a live site.
 
 ### History (12-13 December 2026)
@@ -118,7 +118,7 @@ Settings and converted images carry over. "Start over" skips a version 1 image i
 
 ## Checks
 
-Run 21 December 2026, on the uncommitted 2.2.0 rename:
+Run 21 December 2026, on the 2.2.0 rename (before it was committed). Unless the row says otherwise, the plugin still had the slug `mdm-media-to-webp`; the switch to `merck-del-moro-media-to-webp` changed only the slug, text domain and file names, and was followed by the type check, tests, CSS lint, `php -l`, Plugin Check and an admin page check, not by the other rows again:
 
 | Check | Result |
 | --- | --- |
@@ -128,7 +128,7 @@ Run 21 December 2026, on the uncommitted 2.2.0 rename:
 | `php -l` (PHP 8.4, WordPress Studio's binary), all 7 PHP files | No syntax errors |
 | Plugin Check (latest from WordPress.org), all categories, errors and warnings, WordPress latest, PHP 8.4, WordPress Playground CLI 3.1.71 | "No errors found", with `mdm-media-to-webp` (twice) and again with `merck-del-moro-media-to-webp` (admin page then also checked on a fresh site). With the slug `mdwp-media-to-webp` it gave one warning, `trademarked_term`. |
 | Fresh site, PHP 8.4: 3 JPG uploads converted on upload (87% smaller); "Use WebP" switched them, bulk run "3 images converted", media now `image/webp`; Plugins screen shows the new name and Donate link; REST without nonce returns 401 | Passed, no PHP errors from the plugin in `debug.log` |
-| PHP 7.4 with the old 2.1.0 zip and the new copy both active | No crash; the "paused" notice shows. After deactivating the old copy the notice goes and the admin page loads. `debug.log` empty. |
+| PHP 7.4 with the old 2.1.0 zip and the new copy (`mdm-media-to-webp`) both active | No crash; the "paused" notice shows. After deactivating the old copy the notice goes and the admin page loads. `debug.log` empty. |
 
 Not tested on 21 December: a real host, multisite, the Images and Settings tabs by hand, uploads through the media modal (uploads were made by a script calling `media_handle_sideload()`).
 
@@ -157,7 +157,7 @@ Run earlier that day in a temporary WordPress 7.2 with PHP 8.3, **before the don
 
 Those test scripts were temporary and are not in the repository.
 
-Not tested:
+Not tested on 13 December (the PHP 7.4 and Plugins screen Donate link items were tested on 21 December):
 
 - The donate links inside WordPress. The card was only checked in a preview with sample data, and the Plugins screen link with stubbed WordPress functions.
 - PHP 7.4, the oldest supported version.
