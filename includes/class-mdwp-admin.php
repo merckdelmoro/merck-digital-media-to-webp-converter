@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class MDWP_Admin {
 
-	const PAGE = 'mdm-media-to-webp';
+	const PAGE = 'merck-del-moro-media-to-webp';
 
 	const DONATE_URL = 'https://paypal.me/MDelMoro';
 
@@ -55,8 +55,8 @@ class MDWP_Admin {
 	 */
 	public function register_menu() {
 		$this->hook = (string) add_media_page(
-			__( 'Media to WebP', 'mdm-media-to-webp' ),
-			__( 'Media to WebP', 'mdm-media-to-webp' ),
+			__( 'Media to WebP', 'merck-del-moro-media-to-webp' ),
+			__( 'Media to WebP', 'merck-del-moro-media-to-webp' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render' )
@@ -75,7 +75,7 @@ class MDWP_Admin {
 			$links[] = sprintf(
 				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 				esc_url( self::DONATE_URL ),
-				esc_html__( 'Donate', 'mdm-media-to-webp' )
+				esc_html__( 'Donate', 'merck-del-moro-media-to-webp' )
 			);
 		}
 
@@ -99,7 +99,7 @@ class MDWP_Admin {
 		wp_enqueue_style( 'mdwp-admin', MDWP_URL . 'build/admin/index.css', array(), $asset['version'] );
 		wp_style_add_data( 'mdwp-admin', 'rtl', 'replace' );
 		wp_enqueue_script( 'mdwp-admin', MDWP_URL . 'build/admin/index.js', $asset['dependencies'], $asset['version'], true );
-		wp_set_script_translations( 'mdwp-admin', 'mdm-media-to-webp' );
+		wp_set_script_translations( 'mdwp-admin', 'merck-del-moro-media-to-webp' );
 
 		$data = array(
 			'version'   => MDWP_VERSION,
@@ -121,10 +121,10 @@ class MDWP_Admin {
 			<hr class="wp-header-end">
 			<div id="mmwc-root">
 				<?php if ( file_exists( MDWP_PATH . 'build/admin/index.js' ) ) : ?>
-					<p><?php esc_html_e( 'Loading Media to WebP…', 'mdm-media-to-webp' ); ?></p>
-					<noscript><p><?php esc_html_e( 'Media to WebP needs JavaScript. Enable it in your browser, then reload this page.', 'mdm-media-to-webp' ); ?></p></noscript>
+					<p><?php esc_html_e( 'Loading Media to WebP…', 'merck-del-moro-media-to-webp' ); ?></p>
+					<noscript><p><?php esc_html_e( 'Media to WebP needs JavaScript. Enable it in your browser, then reload this page.', 'merck-del-moro-media-to-webp' ); ?></p></noscript>
 				<?php else : ?>
-					<p><?php esc_html_e( 'The plugin is incomplete: its build folder is missing. Install it from the release zip, or run "npm install" and "npm run build".', 'mdm-media-to-webp' ); ?></p>
+					<p><?php esc_html_e( 'The plugin is incomplete: its build folder is missing. Install it from the release zip, or run "npm install" and "npm run build".', 'merck-del-moro-media-to-webp' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</div>

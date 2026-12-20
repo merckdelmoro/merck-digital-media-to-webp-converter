@@ -252,7 +252,7 @@ class MDWP_Converter {
 	 */
 	private function convert_files( $attachment_id, array $metadata, $start_over ) {
 		if ( ! $this->is_supported() ) {
-			return new WP_Error( 'mmwc_no_support', __( 'This server cannot create WebP files. Ask your host to enable WebP in GD or Imagick.', 'mdm-media-to-webp' ) );
+			return new WP_Error( 'mmwc_no_support', __( 'This server cannot create WebP files. Ask your host to enable WebP in GD or Imagick.', 'merck-del-moro-media-to-webp' ) );
 		}
 
 		$attached = get_attached_file( $attachment_id );
@@ -264,12 +264,12 @@ class MDWP_Converter {
 		}
 
 		if ( ! $file || ! file_exists( $file ) ) {
-			return new WP_Error( 'mmwc_missing_file', __( 'The original file is missing from the server.', 'mdm-media-to-webp' ) );
+			return new WP_Error( 'mmwc_missing_file', __( 'The original file is missing from the server.', 'merck-del-moro-media-to-webp' ) );
 		}
 
 		$type = wp_check_filetype( $file );
 		if ( ! in_array( $type['type'], self::SOURCE_TYPES, true ) ) {
-			return new WP_Error( 'mmwc_invalid_type', __( 'Only JPG and PNG images can be converted.', 'mdm-media-to-webp' ) );
+			return new WP_Error( 'mmwc_invalid_type', __( 'Only JPG and PNG images can be converted.', 'merck-del-moro-media-to-webp' ) );
 		}
 
 		$settings = $this->settings->get();
@@ -589,7 +589,7 @@ class MDWP_Converter {
 	 * @return WP_Error
 	 */
 	private function save_error() {
-		return new WP_Error( 'mmwc_save_failed', __( 'The WebP file could not be saved. Check that the uploads folder is writable.', 'mdm-media-to-webp' ) );
+		return new WP_Error( 'mmwc_save_failed', __( 'The WebP file could not be saved. Check that the uploads folder is writable.', 'merck-del-moro-media-to-webp' ) );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 # Handoff: Merck Del Moro - Media to WebP
 
-Version 2.2.0, as of 21 December 2026. Slug and text domain `mdm-media-to-webp`. Before 2.2.0 it was "Merck Digital - Media to WebP Converter" (`merck-digital-media-to-webp-converter`).
+Version 2.2.0, as of 21 December 2026. Slug and text domain `merck-del-moro-media-to-webp`. Before 2.2.0 it was "Merck Digital - Media to WebP Converter" (`merck-digital-media-to-webp-converter`).
 
 A WordPress plugin that converts Media Library JPG and PNG images to WebP: in bulk, one by one, or automatically on upload. The admin screen is at **Media > Media to WebP**.
 
@@ -11,18 +11,18 @@ A WordPress plugin that converts Media Library JPG and PNG images to WebP: in bu
 
 ## Where it stands
 
-### Rename for WordPress.org (21 December 2026, uncommitted)
+### Rename for WordPress.org (21 December 2026)
 
-- **Name:** "Merck Del Moro - Media to WebP" (the owner wrote "WepP"; read as a typo for WebP). **Slug and text domain:** `mdm-media-to-webp`. The owner first asked for `mdwp-media-to-webp`, but Plugin Check refused it (`trademarked_term`: "wp" is not allowed anywhere in a slug); the owner then chose `mdm-media-to-webp`.
-- **WordPress.org will propose `merck-del-moro-media-to-webp`** (made from the name). Ask for `mdm-media-to-webp` in the first reply to the review email. If refused, rename the main file, text domain, `Plugin URI`, `SLUG` in `tools/plugin-zip.mjs` and `MDWP_Admin::PAGE`.
-- **Files:** main file is now `mdm-media-to-webp.php`; `includes/class-mdmwc-*.php` became `includes/class-mdwp-*.php`.
+- **Name:** "Merck Del Moro - Media to WebP" (the owner wrote "WepP"; read as a typo for WebP). **Slug and text domain:** `merck-del-moro-media-to-webp`. The owner first asked for `mdwp-media-to-webp`, but Plugin Check refused it (`trademarked_term`: "wp" is not allowed anywhere in a slug); the owner then chose `mdm-media-to-webp`, but the WordPress.org uploader refused it with `WordPress.WP.I18n.TextDomainMismatch` (it expects the slug made from the name, `merck-del-moro-media-to-webp`). The owner then chose `merck-del-moro-media-to-webp`, keeping the name.
+- **The slug comes from the Plugin Name.** Changing the slug again means changing the name too. No slug request is needed in the submission.
+- **Files:** main file is now `merck-del-moro-media-to-webp.php`; `includes/class-mdmwc-*.php` became `includes/class-mdwp-*.php`.
 - **PHP prefix `MDMWC_`/`mdmwc_` became `MDWP_`/`mdwp_`.** Reason: an older 2.0-2.1 copy (classes `MDMWC_*`) and this copy can be active together; identical class names would crash the site. `mdwp_older_copy_active()` now pauses this copy while version 1 (`Merck_Media_WebP_Converter`) or 2.0-2.1 (`MDMWC_Plugin`) is active, with an admin notice. `mdm` alone was not used as prefix: reviewers want at least 4 characters.
 - **Kept on purpose:** option `mmwc_settings`, post meta `_mmwc_*`, REST namespace `mmwc/v1`, CSS classes `mmwc-*`, DOM id `mmwc-root`, so settings and converted images carry over. Script handle is now `mdwp-admin`, the JS global `window.mdwpAdmin`.
 - **Source code shipped (WordPress.org guideline 4, the reason Scene Slider's second review failed):** `tools/plugin-zip.mjs` now also packs `src/`, `tools/`, `package.json`, `package-lock.json`, `webpack.config.js`, `postcss.config.js`, `tsconfig.json`. `readme.txt` has a "Source code and build" section. New `.distignore` matches.
 - **readme.txt:** new name, `Stable tag: 2.2.0`, "Privacy" section, new installation text, 2.2.0 changelog, "Upgrade Notice".
 - **Other changed files:** `package.json` and its lock file (name, 2.2.0), `LICENSE.txt` (first line), `src/admin/*` (text domain, "by Merck Del Moro", header "Media to WebP", `window.mdwpAdmin`), `src/admin/admin.css` (comment no longer names merckdigital.com), `src/DEVELOPMENT.md`, `webpack.config.js` (comment), `build/admin/*` (rebuilt).
-- `mdm-media-to-webp.zip` (33 files, 211 KB) is built from this state. Git ignores it. The old `merck-digital-media-to-webp-converter.zip` is still in the folder.
-- **Nothing was committed or pushed.** The GitHub repository still has the old name.
+- `merck-del-moro-media-to-webp.zip` (33 files, 212 KB) is built from this state. Git ignores it. An older `mdm-media-to-webp.zip` may also be in the folder: do not upload it. The old `merck-digital-media-to-webp-converter.zip` is still in the folder.
+- **Git:** the first rename (`mdm-media-to-webp`) is commit `d85776a`, pushed to GitHub `main`. The switch to `merck-del-moro-media-to-webp` is not committed yet. The GitHub repository still has the old name.
 
 ### Before 21 December 2026
 
@@ -126,7 +126,7 @@ Run 21 December 2026, on the uncommitted 2.2.0 rename:
 | `npm test` | 7 of 7 passed |
 | `npm run lint:css` | Passed |
 | `php -l` (PHP 8.4, WordPress Studio's binary), all 7 PHP files | No syntax errors |
-| Plugin Check (latest from WordPress.org), all categories, errors and warnings, WordPress latest, PHP 8.4, WordPress Playground CLI 3.1.71 | "No errors found" (twice). With the slug `mdwp-media-to-webp` it gave one warning, `trademarked_term`. |
+| Plugin Check (latest from WordPress.org), all categories, errors and warnings, WordPress latest, PHP 8.4, WordPress Playground CLI 3.1.71 | "No errors found", with `mdm-media-to-webp` (twice) and again with `merck-del-moro-media-to-webp` (admin page then also checked on a fresh site). With the slug `mdwp-media-to-webp` it gave one warning, `trademarked_term`. |
 | Fresh site, PHP 8.4: 3 JPG uploads converted on upload (87% smaller); "Use WebP" switched them, bulk run "3 images converted", media now `image/webp`; Plugins screen shows the new name and Donate link; REST without nonce returns 401 | Passed, no PHP errors from the plugin in `debug.log` |
 | PHP 7.4 with the old 2.1.0 zip and the new copy both active | No crash; the "paused" notice shows. After deactivating the old copy the notice goes and the admin page loads. `debug.log` empty. |
 
@@ -184,9 +184,9 @@ Not tested:
 
 ## Suggested next steps
 
-1. Commit the rename (and `.wordpress-org/`, `.distignore`, `docs/WORDPRESS-ORG-CHECKLIST.md`). Decide whether to rename the GitHub repository to `mdm-media-to-webp`.
+1. Decide whether to rename the GitHub repository to `merck-del-moro-media-to-webp`.
 2. Check that `Tested up to: 7.2` is still the current WordPress version on the day of submission.
-3. Submit `mdm-media-to-webp.zip` to WordPress.org and follow [docs/WORDPRESS-ORG-CHECKLIST.md](docs/WORDPRESS-ORG-CHECKLIST.md), including the slug request.
+3. Submit `merck-del-moro-media-to-webp.zip` to WordPress.org and follow [docs/WORDPRESS-ORG-CHECKLIST.md](docs/WORDPRESS-ORG-CHECKLIST.md).
 4. Optional before submitting: add `== Screenshots ==` and `== Frequently Asked Questions ==` to `readme.txt`, and a banner.
 5. When the plugin is approved, copy the three files in `.wordpress-org/` into the SVN `assets/` folder (not `trunk/`). Add a banner (`banner-772x250.png`, `banner-1544x500.png`) and the screenshots there too.
 6. Decide whether to commit `docs/screenshots/`. Screenshot 25 shows the temporary site's address (`127.0.0.1:8899`); crop it before publishing.

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Merck Del Moro - Media to WebP
- * Plugin URI:        https://wordpress.org/plugins/mdm-media-to-webp/
+ * Plugin URI:        https://wordpress.org/plugins/merck-del-moro-media-to-webp/
  * Description:       Converts Media Library images to WebP: in bulk, one by one, or automatically on upload, with optional replacement of the originals.
  * Version:           2.2.0
  * Requires at least: 6.6
@@ -10,7 +10,7 @@
  * Author URI:        https://profiles.wordpress.org/merckdelmoro/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       mdm-media-to-webp
+ * Text Domain:       merck-del-moro-media-to-webp
  *
  * @package MDWP_Media_To_WebP
  */
@@ -65,6 +65,6 @@ function mdwp_older_copy_notice() {
 
 	printf(
 		'<div class="notice notice-warning"><p>%s</p></div>',
-		esc_html__( 'Merck Del Moro - Media to WebP is paused because an older copy of this plugin (Merck Digital WebP Converter or Merck Digital - Media to WebP Converter) is still active. Deactivate the older plugin to continue. Your settings and converted images are kept.', 'mdm-media-to-webp' )
+		esc_html__( 'Merck Del Moro - Media to WebP is paused because an older copy of this plugin (Merck Digital WebP Converter or Merck Digital - Media to WebP Converter) is still active. Deactivate the older plugin to continue. Your settings and converted images are kept.', 'merck-del-moro-media-to-webp' )
 	);
 }

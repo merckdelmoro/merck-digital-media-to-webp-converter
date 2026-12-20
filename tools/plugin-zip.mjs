@@ -1,4 +1,4 @@
-// Builds mdm-media-to-webp.zip: the files WordPress runs, plus the human-readable sources (src/)
+// Builds merck-del-moro-media-to-webp.zip: the files WordPress runs, plus the human-readable sources (src/)
 // and the build configuration needed to regenerate build/ (WordPress.org guideline 4).
 // `npm run plugin-zip` runs the build first, then this script.
 //
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import AdmZip from 'adm-zip';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SLUG = 'mdm-media-to-webp';
+const SLUG = 'merck-del-moro-media-to-webp';
 const OUT = path.join(ROOT, `${SLUG}.zip`);
 
 /** Files and folders shipped in the plugin. */

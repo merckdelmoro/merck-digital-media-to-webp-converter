@@ -179,7 +179,7 @@ class MDWP_Rest {
 		$id = absint( $request['id'] );
 
 		if ( 'attachment' !== get_post_type( $id ) ) {
-			return new WP_Error( 'mmwc_not_found', __( 'This image no longer exists.', 'mdm-media-to-webp' ), array( 'status' => 404 ) );
+			return new WP_Error( 'mmwc_not_found', __( 'This image no longer exists.', 'merck-del-moro-media-to-webp' ), array( 'status' => 404 ) );
 		}
 
 		$result = $this->converter->convert( $id, $request['start_over'] );

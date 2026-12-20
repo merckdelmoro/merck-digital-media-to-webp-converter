@@ -1,19 +1,19 @@
 # WordPress.org submission checklist: Merck Del Moro - Media to WebP
 
-Written 21 December 2026 for version 2.2.0, slug `mdm-media-to-webp`. It combines what Plugin Check tests with what the plugin review team flagged on the owner's earlier plugin, Merck Del Moro - Scene Slider (approved December 2026).
+Written 21 December 2026 for version 2.2.0, slug `merck-del-moro-media-to-webp`. It combines what Plugin Check tests with what the plugin review team flagged on the owner's earlier plugin, Merck Del Moro - Scene Slider (approved December 2026).
 
 ## 1. Name, slug and text domain
 
 | Item | Value | Status |
 | --- | --- | --- |
 | Display name (`Plugin Name` header, readme `=== ... ===` line) | Merck Del Moro - Media to WebP | Done. Both must stay identical. |
-| Slug and plugin folder | `mdm-media-to-webp` | Done in the code. See the warning below. |
-| Main file | `mdm-media-to-webp.php` | Done |
-| Text domain | `mdm-media-to-webp` | Done. Must equal the final slug. |
-| Plugin URI | `https://wordpress.org/plugins/mdm-media-to-webp/` | Works only after approval |
+| Slug and plugin folder | `merck-del-moro-media-to-webp` | Done. Matches what WordPress.org makes from the name. |
+| Main file | `merck-del-moro-media-to-webp.php` | Done |
+| Text domain | `merck-del-moro-media-to-webp` | Done. Must equal the final slug. |
+| Plugin URI | `https://wordpress.org/plugins/merck-del-moro-media-to-webp/` | Works only after approval |
 
 - **"wp" is not allowed anywhere in a slug.** The first choice, `mdwp-media-to-webp`, failed Plugin Check with `trademarked_term`: the slug "contains the restricted term "wp" which cannot be used at all in your plugin slug". Other restricted terms include "wordpress", "woocommerce" and brand names such as "google" or "elementor".
-- **WordPress.org makes the slug from the Plugin Name**, which gives `merck-del-moro-media-to-webp`. To get `mdm-media-to-webp`, ask for it in your reply to the review email, before approval. A slug cannot be changed after approval. If the reviewers keep `merck-del-moro-media-to-webp`, the main file, text domain, `Plugin URI`, `SLUG` in `tools/plugin-zip.mjs` and `MDWP_Admin::PAGE` must change to match.
+- **WordPress.org makes the slug from the Plugin Name**, and the uploader requires the text domain to match it. `mdm-media-to-webp` was tried first: the upload failed with `WordPress.WP.I18n.TextDomainMismatch` ("Expected 'merck-del-moro-media-to-webp' but got 'mdm-media-to-webp'") on every translated string, plus a `textdomain_mismatch` warning on the header. A different slug would need a different Plugin Name. A slug cannot be changed after approval.
 - **"Merck" is a well-known trademark** (the pharmaceutical companies). Scene Slider was approved as "Merck Del Moro - ...", so the same pattern should pass. If a reviewer asks, reply that Merck Del Moro is your own name and the plugin has no connection to the pharmaceutical companies.
 - Never start the name with someone else's brand. "WebP" is a file format, which is fine.
 
@@ -56,7 +56,7 @@ Optional but recommended: a `== Screenshots ==` section whose numbered captions 
 
 ## 5. Plugin Check
 
-Run 21 December 2026 on the zip as built, in WordPress Playground (WordPress latest, PHP 8.4), all categories (General, Plugin Repo, Security, Performance, Accessibility), errors and warnings: **"Checks complete. No errors found."**
+Run 21 December 2026 on the zip as built (again after the switch to `merck-del-moro-media-to-webp`), in WordPress Playground (WordPress latest, PHP 8.4), all categories (General, Plugin Repo, Security, Performance, Accessibility), errors and warnings: **"Checks complete. No errors found."**
 
 To run it again:
 
@@ -69,8 +69,8 @@ In Playground, pages may return a "critical error" for a few seconds after a che
 ## 6. Submitting
 
 1. Sign in at wordpress.org as `merckdelmoro`, with two-factor authentication on (WordPress.org requires it for plugin authors).
-2. Upload `mdm-media-to-webp.zip` on https://wordpress.org/plugins/developers/add/. Only one plugin of yours can be in review at a time.
-3. In your first reply to the review email, ask for the slug `mdm-media-to-webp` if the page shows `merck-del-moro-media-to-webp` (see section 1).
+2. Upload `merck-del-moro-media-to-webp.zip` on https://wordpress.org/plugins/developers/add/. Only one plugin of yours can be in review at a time.
+3. Do not ask for a different slug in "Additional Information": the name already gives `merck-del-moro-media-to-webp`.
 4. Answer every review email **in the same thread**, after uploading the fixed zip from the plugin's "Add your plugin" page. Say what changed, briefly.
 
 ## 7. After approval

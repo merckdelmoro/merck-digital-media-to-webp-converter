@@ -29,7 +29,7 @@ async function call<T>(path: string, method = 'GET', data?: unknown): Promise<T>
 		return await apiFetch<T>({ path: `/mmwc/v1${path}`, method, ...(data !== undefined && { data }) });
 	} catch (raw) {
 		const body = raw as { message?: string; data?: { status?: number } } | null;
-		throw new ApiError(body?.message || __('The server did not respond. Check your connection and try again.', 'mdm-media-to-webp'), body?.data?.status);
+		throw new ApiError(body?.message || __('The server did not respond. Check your connection and try again.', 'merck-del-moro-media-to-webp'), body?.data?.status);
 	}
 }
 

@@ -4,7 +4,7 @@ The admin screen (Media › Media to WebP) is a React and TypeScript app on Word
 
 | Path | What it is |
 | --- | --- |
-| `mdm-media-to-webp.php` | Plugin header, constants, loading |
+| `merck-del-moro-media-to-webp.php` | Plugin header, constants, loading |
 | `includes/class-mdwp-plugin.php` | Connects the classes to WordPress hooks |
 | `includes/class-mdwp-settings.php` | Reads, validates and saves settings (`mmwc_settings`) |
 | `includes/class-mdwp-converter.php` | Converts files, applies the replace and delete settings, cleans up |

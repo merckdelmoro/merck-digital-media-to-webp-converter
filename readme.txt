@@ -37,7 +37,7 @@ Merck Del Moro - Media to WebP does not collect any data, set cookies, or contac
 
 == Installation ==
 
-1. Install the plugin from Plugins > Add New Plugin, or upload the `mdm-media-to-webp` folder to `/wp-content/plugins/`.
+1. Install the plugin from Plugins > Add New Plugin, or upload the `merck-del-moro-media-to-webp` folder to `/wp-content/plugins/`.
 2. Activate the plugin. If you used an older copy (Merck Digital WebP Converter, or Merck Digital - Media to WebP Converter), deactivate that one. Settings and converted images are kept.
 3. Go to Media > Media to WebP.
 
@@ -55,7 +55,7 @@ The build tools ship with the plugin as well: `package.json`, `package-lock.json
 == Changelog ==
 
 = 2.2.0 =
-* Changed: the plugin is now called "Merck Del Moro - Media to WebP", with the slug and text domain `mdm-media-to-webp`. Deactivate the older copy after installing; settings and converted images are kept.
+* Changed: the plugin is now called "Merck Del Moro - Media to WebP", with the slug and text domain `merck-del-moro-media-to-webp`. Deactivate the older copy after installing; settings and converted images are kept.
 * Changed: the TypeScript sources and build tools now ship with the plugin.
 
 = 2.1.0 =
