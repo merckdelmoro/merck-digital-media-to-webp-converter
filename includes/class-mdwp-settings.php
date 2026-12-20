@@ -2,7 +2,7 @@
 /**
  * Plugin settings.
  *
- * @package MerckDigitalMediaToWebPConverter
+ * @package MDWP_Media_To_WebP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Reads, validates and saves the plugin's settings.
  */
-class MDMWC_Settings {
+class MDWP_Settings {
 
 	const OPTION = 'mmwc_settings';
 

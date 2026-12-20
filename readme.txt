@@ -1,11 +1,11 @@
-=== Merck Digital - Media to WebP Converter ===
+=== Merck Del Moro - Media to WebP ===
 Contributors: merckdelmoro
 Donate link: https://paypal.me/MDelMoro
 Tags: webp, images, optimization, media library, performance
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,13 +31,32 @@ Links to JPG and PNG files that are already written into posts are not changed.
 
 The server needs WebP support in the GD or Imagick PHP extension.
 
+= Privacy =
+
+Merck Del Moro - Media to WebP does not collect any data, set cookies, or contact any external service. Images are converted on your own server. The only outside address in the plugin is the optional PayPal donate link, which opens only when you click it.
+
 == Installation ==
 
-1. Go to Plugins > Add New Plugin > Upload Plugin and choose the zip file.
-2. Activate the plugin. If you used version 1 (Merck Digital WebP Converter), deactivate that one.
+1. Install the plugin from Plugins > Add New Plugin, or upload the `mdm-media-to-webp` folder to `/wp-content/plugins/`.
+2. Activate the plugin. If you used an older copy (Merck Digital WebP Converter, or Merck Digital - Media to WebP Converter), deactivate that one. Settings and converted images are kept.
 3. Go to Media > Media to WebP.
 
+== Source code and build ==
+
+The JavaScript and CSS in `build/admin/` are compiled (not minified) from the TypeScript and CSS sources in `src/admin/`, which ship with the plugin.
+
+The build tools ship with the plugin as well: `package.json`, `package-lock.json`, `webpack.config.js`, `postcss.config.js`, `tsconfig.json` and `tools/`. The build uses `@wordpress/scripts` (webpack). To regenerate `build/`, with Node.js 22 or newer, run these in the plugin folder:
+
+`npm install`
+`npm run build`
+
+`src/DEVELOPMENT.md` describes the architecture and the other development commands.
+
 == Changelog ==
+
+= 2.2.0 =
+* Changed: the plugin is now called "Merck Del Moro - Media to WebP", with the slug and text domain `mdm-media-to-webp`. Deactivate the older copy after installing; settings and converted images are kept.
+* Changed: the TypeScript sources and build tools now ship with the plugin.
 
 = 2.1.0 =
 * New: "Start over" on the Overview tab converts all images again from their originals, for example after you change the quality. Images whose original was deleted are skipped.
@@ -60,3 +79,8 @@ The server needs WebP support in the GD or Imagick PHP extension.
 
 = 1.0.0 =
 * First version.
+
+== Upgrade Notice ==
+
+= 2.2.0 =
+New name and slug. If an older copy is active, this one pauses until you deactivate the older copy. Settings and converted images are kept.

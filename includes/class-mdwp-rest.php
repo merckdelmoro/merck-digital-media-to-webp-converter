@@ -2,7 +2,7 @@
 /**
  * REST API for the admin screen (mmwc/v1).
  *
- * @package MerckDigitalMediaToWebPConverter
+ * @package MDWP_Media_To_WebP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,39 +12,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Registers and handles the routes. Requests are authenticated by WordPress' REST nonce.
  */
-class MDMWC_Rest {
+class MDWP_Rest {
 
 	const ROUTE_NAMESPACE = 'mmwc/v1';
 
 	/**
 	 * Settings.
 	 *
-	 * @var MDMWC_Settings
+	 * @var MDWP_Settings
 	 */
 	private $settings;
 
 	/**
 	 * Converter.
 	 *
-	 * @var MDMWC_Converter
+	 * @var MDWP_Converter
 	 */
 	private $converter;
 
 	/**
 	 * Library.
 	 *
-	 * @var MDMWC_Library
+	 * @var MDWP_Library
 	 */
 	private $library;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param MDMWC_Settings  $settings  Settings.
-	 * @param MDMWC_Converter $converter Converter.
-	 * @param MDMWC_Library   $library   Library.
+	 * @param MDWP_Settings  $settings  Settings.
+	 * @param MDWP_Converter $converter Converter.
+	 * @param MDWP_Library   $library   Library.
 	 */
-	public function __construct( MDMWC_Settings $settings, MDMWC_Converter $converter, MDMWC_Library $library ) {
+	public function __construct( MDWP_Settings $settings, MDWP_Converter $converter, MDWP_Library $library ) {
 		$this->settings  = $settings;
 		$this->converter = $converter;
 		$this->library   = $library;
@@ -179,7 +179,7 @@ class MDMWC_Rest {
 		$id = absint( $request['id'] );
 
 		if ( 'attachment' !== get_post_type( $id ) ) {
-			return new WP_Error( 'mmwc_not_found', __( 'This image no longer exists.', 'merck-digital-media-to-webp-converter' ), array( 'status' => 404 ) );
+			return new WP_Error( 'mmwc_not_found', __( 'This image no longer exists.', 'mdm-media-to-webp' ), array( 'status' => 404 ) );
 		}
 
 		$result = $this->converter->convert( $id, $request['start_over'] );

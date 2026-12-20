@@ -19,7 +19,7 @@ module.exports = {
 		...defaultConfig.output,
 		path: path.resolve( __dirname, 'build' ),
 	},
-	// Not minified: the plugin zip ships without src/, so the built files stay human-readable.
+	// Not minified, so the built files stay readable for review. The sources (src/) ship in the zip too.
 	optimization: {
 		...defaultConfig.optimization,
 		minimize: false,

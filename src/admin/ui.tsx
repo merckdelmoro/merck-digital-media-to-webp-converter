@@ -63,9 +63,9 @@ export function SavedBadge({ percent }: { percent: number }) {
 		<span className={`mmwc-badge ${larger ? 'is-warning' : 'is-good'}`}>
 			{larger
 				/* translators: %s: number, e.g. 12 */
-				? sprintf(__('%s%% larger', 'merck-digital-media-to-webp-converter'), String(-percent))
+				? sprintf(__('%s%% larger', 'mdm-media-to-webp'), String(-percent))
 				/* translators: %s: number, e.g. 62 */
-				: sprintf(__('%s%% smaller', 'merck-digital-media-to-webp-converter'), String(percent))}
+				: sprintf(__('%s%% smaller', 'mdm-media-to-webp'), String(percent))}
 		</span>
 	);
 }

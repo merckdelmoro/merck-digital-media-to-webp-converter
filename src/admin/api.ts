@@ -1,13 +1,13 @@
-// REST client (mmwc/v1, includes/class-mdmwc-rest.php). apiFetch adds WordPress' nonce.
+// REST client (mmwc/v1, includes/class-mdwp-rest.php). apiFetch adds WordPress' nonce.
 import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
 import type { AdminEnv, ImageItem, ImagePage, ImageView, Overview, Settings } from './types';
 
 declare global {
-	interface Window { mmwcAdmin?: AdminEnv }
+	interface Window { mdwpAdmin?: AdminEnv }
 }
 
-export const env: AdminEnv = window.mmwcAdmin ?? {
+export const env: AdminEnv = window.mdwpAdmin ?? {
 	version: '',
 	supported: true,
 	uploadUrl: '',
@@ -29,7 +29,7 @@ async function call<T>(path: string, method = 'GET', data?: unknown): Promise<T>
 		return await apiFetch<T>({ path: `/mmwc/v1${path}`, method, ...(data !== undefined && { data }) });
 	} catch (raw) {
 		const body = raw as { message?: string; data?: { status?: number } } | null;
-		throw new ApiError(body?.message || __('The server did not respond. Check your connection and try again.', 'merck-digital-media-to-webp-converter'), body?.data?.status);
+		throw new ApiError(body?.message || __('The server did not respond. Check your connection and try again.', 'mdm-media-to-webp'), body?.data?.status);
 	}
 }
 

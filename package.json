@@ -1,8 +1,8 @@
 {
-	"name": "merck-digital-media-to-webp-converter",
-	"version": "2.1.0",
+	"name": "mdm-media-to-webp",
+	"version": "2.2.0",
 	"private": true,
-	"description": "Merck Digital - Media to WebP Converter: converts Media Library images to WebP, with a React admin screen.",
+	"description": "Merck Del Moro - Media to WebP: converts Media Library images to WebP, with a React admin screen.",
 	"license": "GPL-2.0-or-later",
 	"author": "Merck del Moro",
 	"scripts": {

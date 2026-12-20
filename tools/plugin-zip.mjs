@@ -1,18 +1,49 @@
-// Builds merck-digital-media-to-webp-converter.zip with only the files WordPress runs.
+// Builds mdm-media-to-webp.zip: the files WordPress runs, plus the human-readable sources (src/)
+// and the build configuration needed to regenerate build/ (WordPress.org guideline 4).
 // `npm run plugin-zip` runs the build first, then this script.
+//
+// Everything that goes into the zip is listed in INCLUDE; anything else stays on your computer.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import AdmZip from 'adm-zip';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SLUG = 'merck-digital-media-to-webp-converter';
+const SLUG = 'mdm-media-to-webp';
 const OUT = path.join(ROOT, `${SLUG}.zip`);
 
-/** Files and folders shipped in the plugin. Anything else stays on your computer. */
-const INCLUDE = [`${SLUG}.php`, 'readme.txt', 'LICENSE.txt', 'includes', 'build'];
+/** Files and folders shipped in the plugin. */
+const INCLUDE = [
+	`${SLUG}.php`,
+	'readme.txt',
+	'LICENSE.txt',
+	'includes',
+	'build',
+	// Sources and build tools for build/ (see "Source code and build" in readme.txt).
+	'src',
+	'tools',
+	'package.json',
+	'package-lock.json',
+	'webpack.config.js',
+	'postcss.config.js',
+	'tsconfig.json',
+];
 
-const REQUIRED = [...INCLUDE, 'build/admin/index.js', 'build/admin/index.css', 'build/admin/index.asset.php'];
+/** Never shipped, even inside an included folder. */
+const SKIP = [/(^|\/)node_modules(\/|$)/, /(^|\/)\.[^/]+$/, /(^|\/)Thumbs\.db$/i, /\.map$/i, /\.log$/i];
+
+/** These must exist, or the zip would not work. */
+const REQUIRED = [
+	`${SLUG}.php`,
+	'readme.txt',
+	'build/admin/index.js',
+	'build/admin/index.css',
+	'build/admin/index.asset.php',
+	'src/admin/index.tsx',
+	'package.json',
+	'webpack.config.js',
+];
+
 const missing = REQUIRED.filter((file) => !fs.existsSync(path.join(ROOT, file)));
 if (missing.length) {
 	console.error(`Missing ${missing.join(', ')}. Run "npm run build" first.`);
@@ -22,9 +53,10 @@ if (missing.length) {
 const files = [];
 const walk = (rel) => {
 	const abs = path.join(ROOT, rel);
+	if (!fs.existsSync(abs)) return;
 	if (fs.statSync(abs).isDirectory()) {
 		for (const name of fs.readdirSync(abs).sort()) walk(`${rel}/${name}`);
-	} else if (!rel.endsWith('.map')) {
+	} else if (!SKIP.some((rule) => rule.test(rel))) {
 		files.push(rel);
 	}
 };

@@ -13,10 +13,10 @@ function originalsOf(settings: Settings): Originals {
 }
 
 function qualityHint(quality: number): string {
-	if (quality < 60) return __('Smallest files. Blur and blocks are likely to show.', 'merck-digital-media-to-webp-converter');
-	if (quality < 75) return __('Small files. Fine detail may look soft.', 'merck-digital-media-to-webp-converter');
-	if (quality <= 85) return __('Recommended. Small files that look like the original.', 'merck-digital-media-to-webp-converter');
-	return __('Larger files, with little visible gain for most photos.', 'merck-digital-media-to-webp-converter');
+	if (quality < 60) return __('Smallest files. Blur and blocks are likely to show.', 'mdm-media-to-webp');
+	if (quality < 75) return __('Small files. Fine detail may look soft.', 'mdm-media-to-webp');
+	if (quality <= 85) return __('Recommended. Small files that look like the original.', 'mdm-media-to-webp');
+	return __('Larger files, with little visible gain for most photos.', 'mdm-media-to-webp');
 }
 
 type Props = {
@@ -58,30 +58,30 @@ export function SettingsTab({ draft, saved, locked, onChange, onSave }: Props) {
 	const choices: { value: Originals; label: string; help: string }[] = [
 		{
 			value: 'keep',
-			label: __('Keep using the originals', 'merck-digital-media-to-webp-converter'),
-			help: __('WebP copies are saved next to them. Nothing changes on your site.', 'merck-digital-media-to-webp-converter'),
+			label: __('Keep using the originals', 'mdm-media-to-webp'),
+			help: __('WebP copies are saved next to them. Nothing changes on your site.', 'mdm-media-to-webp'),
 		},
 		{
 			value: 'replace',
-			label: __('Use WebP, keep the originals as backup', 'merck-digital-media-to-webp-converter'),
-			help: __('The Media Library switches to the WebP files. The originals stay on the server.', 'merck-digital-media-to-webp-converter'),
+			label: __('Use WebP, keep the originals as backup', 'mdm-media-to-webp'),
+			help: __('The Media Library switches to the WebP files. The originals stay on the server.', 'mdm-media-to-webp'),
 		},
 		{
 			value: 'delete',
-			label: __('Use WebP, delete the full-size originals', 'merck-digital-media-to-webp-converter'),
-			help: __('Frees up space. Deleted files cannot be restored by this plugin.', 'merck-digital-media-to-webp-converter'),
+			label: __('Use WebP, delete the full-size originals', 'mdm-media-to-webp'),
+			help: __('Frees up space. Deleted files cannot be restored by this plugin.', 'mdm-media-to-webp'),
 		},
 	];
 
 	return (
 		<form className="mmwc-settings" onSubmit={submit}>
-			{locked && <Notice tone="info">{__('Settings are locked while images are being converted.', 'merck-digital-media-to-webp-converter')}</Notice>}
+			{locked && <Notice tone="info">{__('Settings are locked while images are being converted.', 'mdm-media-to-webp')}</Notice>}
 
 			<fieldset className="mmwc-fieldset" disabled={locked || saving}>
 				<section className="mmwc-card mmwc-setting">
 					<div className="mmwc-setting-head">
-						<h2 id="mmwc-quality-label">{__('Quality', 'merck-digital-media-to-webp-converter')}</h2>
-						<p>{__('Applies to images converted from now on.', 'merck-digital-media-to-webp-converter')}</p>
+						<h2 id="mmwc-quality-label">{__('Quality', 'mdm-media-to-webp')}</h2>
+						<p>{__('Applies to images converted from now on.', 'mdm-media-to-webp')}</p>
 					</div>
 					<div className="mmwc-quality">
 						<div className="mmwc-quality-row">
@@ -103,19 +103,19 @@ export function SettingsTab({ draft, saved, locked, onChange, onSave }: Props) {
 
 				<section className="mmwc-card mmwc-setting">
 					<div className="mmwc-setting-head">
-						<h2>{__('What to convert', 'merck-digital-media-to-webp-converter')}</h2>
-						<p>{__('JPG and PNG images.', 'merck-digital-media-to-webp-converter')}</p>
+						<h2>{__('What to convert', 'mdm-media-to-webp')}</h2>
+						<p>{__('JPG and PNG images.', 'mdm-media-to-webp')}</p>
 					</div>
 					<div>
 						<Toggle
-							label={__('Convert new uploads', 'merck-digital-media-to-webp-converter')}
-							help={__('Images are converted as soon as you upload them.', 'merck-digital-media-to-webp-converter')}
+							label={__('Convert new uploads', 'mdm-media-to-webp')}
+							help={__('Images are converted as soon as you upload them.', 'mdm-media-to-webp')}
 							checked={draft.auto_convert}
 							onChange={(value) => set({ auto_convert: value })}
 						/>
 						<Toggle
-							label={__('Convert all image sizes', 'merck-digital-media-to-webp-converter')}
-							help={__('Includes the thumbnail, medium, large and other sizes WordPress creates.', 'merck-digital-media-to-webp-converter')}
+							label={__('Convert all image sizes', 'mdm-media-to-webp')}
+							help={__('Includes the thumbnail, medium, large and other sizes WordPress creates.', 'mdm-media-to-webp')}
 							checked={draft.convert_thumbnails}
 							onChange={(value) => set({ convert_thumbnails: value })}
 						/>
@@ -124,8 +124,8 @@ export function SettingsTab({ draft, saved, locked, onChange, onSave }: Props) {
 
 				<section className="mmwc-card mmwc-setting">
 					<div className="mmwc-setting-head">
-						<h2 id="mmwc-originals-label">{__('Original images', 'merck-digital-media-to-webp-converter')}</h2>
-						<p>{__('Choose which files your site uses after a conversion.', 'merck-digital-media-to-webp-converter')}</p>
+						<h2 id="mmwc-originals-label">{__('Original images', 'mdm-media-to-webp')}</h2>
+						<p>{__('Choose which files your site uses after a conversion.', 'mdm-media-to-webp')}</p>
 					</div>
 					<div className="mmwc-choices" role="radiogroup" aria-labelledby="mmwc-originals-label">
 						{choices.map((choice) => (
@@ -140,31 +140,31 @@ export function SettingsTab({ draft, saved, locked, onChange, onSave }: Props) {
 						{draft.replace_original && (
 							<Notice tone={draft.delete_original ? 'warning' : 'info'}>
 								{draft.delete_original
-									? __('Posts and themes that link directly to a full-size JPG or PNG will show a broken image. Back up your uploads folder first.', 'merck-digital-media-to-webp-converter')
-									: __('Images already placed in posts may keep their old link, and so keep showing the original.', 'merck-digital-media-to-webp-converter')}
+									? __('Posts and themes that link directly to a full-size JPG or PNG will show a broken image. Back up your uploads folder first.', 'mdm-media-to-webp')
+									: __('Images already placed in posts may keep their old link, and so keep showing the original.', 'mdm-media-to-webp')}
 							</Notice>
 						)}
 					</div>
 				</section>
 			</fieldset>
 
-			{error && <Notice tone="error" title={__('Settings were not saved', 'merck-digital-media-to-webp-converter')}>{error}</Notice>}
+			{error && <Notice tone="error" title={__('Settings were not saved', 'mdm-media-to-webp')}>{error}</Notice>}
 
 			<div className={`mmwc-savebar ${dirty ? 'is-dirty' : ''}`}>
-				<span role="status">{dirty ? __('You have unsaved changes.', 'merck-digital-media-to-webp-converter') : __('All changes saved.', 'merck-digital-media-to-webp-converter')}</span>
-				{dirty && <Button onClick={() => onChange(saved)} disabled={saving}>{__('Discard', 'merck-digital-media-to-webp-converter')}</Button>}
-				<Button type="submit" variant="primary" busy={saving} disabled={!dirty || locked}>{__('Save changes', 'merck-digital-media-to-webp-converter')}</Button>
+				<span role="status">{dirty ? __('You have unsaved changes.', 'mdm-media-to-webp') : __('All changes saved.', 'mdm-media-to-webp')}</span>
+				{dirty && <Button onClick={() => onChange(saved)} disabled={saving}>{__('Discard', 'mdm-media-to-webp')}</Button>}
+				<Button type="submit" variant="primary" busy={saving} disabled={!dirty || locked}>{__('Save changes', 'mdm-media-to-webp')}</Button>
 			</div>
 
 			{confirming && (
 				<ConfirmDialog
-					title={__('Delete originals after converting?', 'merck-digital-media-to-webp-converter')}
-					confirmLabel={__('Turn on deletion', 'merck-digital-media-to-webp-converter')}
-					cancelLabel={__('Cancel', 'merck-digital-media-to-webp-converter')}
+					title={__('Delete originals after converting?', 'mdm-media-to-webp')}
+					confirmLabel={__('Turn on deletion', 'mdm-media-to-webp')}
+					cancelLabel={__('Cancel', 'mdm-media-to-webp')}
 					onConfirm={() => void save()}
 					onCancel={() => setConfirming(false)}
 				>
-					<p>{__('From now on, the full-size JPG or PNG is deleted as soon as its WebP version is saved. This cannot be undone, so make sure you have a backup.', 'merck-digital-media-to-webp-converter')}</p>
+					<p>{__('From now on, the full-size JPG or PNG is deleted as soon as its WebP version is saved. This cannot be undone, so make sure you have a backup.', 'mdm-media-to-webp')}</p>
 				</ConfirmDialog>
 			)}
 		</form>

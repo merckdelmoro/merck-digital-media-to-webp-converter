@@ -59,9 +59,9 @@ export function App() {
 	};
 
 	const labels: Record<Tab, string> = {
-		overview: __('Overview', 'merck-digital-media-to-webp-converter'),
-		images: __('Images', 'merck-digital-media-to-webp-converter'),
-		settings: __('Settings', 'merck-digital-media-to-webp-converter'),
+		overview: __('Overview', 'mdm-media-to-webp'),
+		images: __('Images', 'mdm-media-to-webp'),
+		settings: __('Settings', 'mdm-media-to-webp'),
 	};
 
 	return (
@@ -71,11 +71,11 @@ export function App() {
 					<div className="mmwc-brand">
 						<Logo />
 						<div>
-							<h1>{__('Media to WebP Converter', 'merck-digital-media-to-webp-converter')}</h1>
-							<p>{__('by Merck Digital', 'merck-digital-media-to-webp-converter')}</p>
+							<h1>{__('Media to WebP', 'mdm-media-to-webp')}</h1>
+							<p>{__('by Merck Del Moro', 'mdm-media-to-webp')}</p>
 						</div>
 					</div>
-					<nav className="mmwc-tabs" aria-label={__('Media to WebP Converter sections', 'merck-digital-media-to-webp-converter')}>
+					<nav className="mmwc-tabs" aria-label={__('Media to WebP sections', 'mdm-media-to-webp')}>
 						{TABS.map((key) => <a key={key} href={`#${key}`} aria-current={tab === key ? 'page' : undefined}>{labels[key]}</a>)}
 					</nav>
 				</div>
@@ -83,8 +83,8 @@ export function App() {
 
 			<div className="mmwc-inner mmwc-main">
 				{!env.supported && (
-					<Notice tone="error" title={__('This server cannot create WebP files', 'merck-digital-media-to-webp-converter')}>
-						{__('Ask your host to enable WebP support in the GD or Imagick PHP extension, then reload this page.', 'merck-digital-media-to-webp-converter')}
+					<Notice tone="error" title={__('This server cannot create WebP files', 'mdm-media-to-webp')}>
+						{__('Ask your host to enable WebP support in the GD or Imagick PHP extension, then reload this page.', 'mdm-media-to-webp')}
 					</Notice>
 				)}
 				{tab === 'overview' && (

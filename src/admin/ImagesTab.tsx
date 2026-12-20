@@ -78,25 +78,25 @@ export function ImagesTab({ bulkActive, revision, onConverted }: Props) {
 	};
 
 	const views: [ImageView, string][] = [
-		['pending', __('To convert', 'merck-digital-media-to-webp-converter')],
-		['converted', __('Converted', 'merck-digital-media-to-webp-converter')],
+		['pending', __('To convert', 'mdm-media-to-webp')],
+		['converted', __('Converted', 'mdm-media-to-webp')],
 	];
 
 	return (
 		<section className="mmwc-card mmwc-images">
 			<div className="mmwc-toolbar">
-				<div className="mmwc-segments" role="group" aria-label={__('Show images', 'merck-digital-media-to-webp-converter')}>
+				<div className="mmwc-segments" role="group" aria-label={__('Show images', 'mdm-media-to-webp')}>
 					{views.map(([key, label]) => <button key={key} type="button" aria-pressed={view === key} onClick={() => showView(key)}>{label}</button>)}
 				</div>
 				<label className="mmwc-search">
 					<Icon name="search" size={16} />
-					<span className="screen-reader-text">{__('Search images', 'merck-digital-media-to-webp-converter')}</span>
-					<input type="search" value={searchText} placeholder={__('Search images', 'merck-digital-media-to-webp-converter')} onChange={(event) => setSearchText(event.target.value)} />
+					<span className="screen-reader-text">{__('Search images', 'mdm-media-to-webp')}</span>
+					<input type="search" value={searchText} placeholder={__('Search images', 'mdm-media-to-webp')} onChange={(event) => setSearchText(event.target.value)} />
 				</label>
 			</div>
 
 			{error && (
-				<Notice tone="error" title={__('Images could not be loaded', 'merck-digital-media-to-webp-converter')} action={<Button onClick={() => void load()}>{__('Try again', 'merck-digital-media-to-webp-converter')}</Button>}>
+				<Notice tone="error" title={__('Images could not be loaded', 'mdm-media-to-webp')} action={<Button onClick={() => void load()}>{__('Try again', 'mdm-media-to-webp')}</Button>}>
 					{error}
 				</Notice>
 			)}
@@ -120,16 +120,16 @@ export function ImagesTab({ bulkActive, revision, onConverted }: Props) {
 					<div className="mmwc-pager">
 						<span>{
 							/* translators: %s: number of images */
-							sprintf(_n('%s image', '%s images', data.total, 'merck-digital-media-to-webp-converter'), data.total.toLocaleString())
+							sprintf(_n('%s image', '%s images', data.total, 'mdm-media-to-webp'), data.total.toLocaleString())
 						}</span>
 						{data.totalPages > 1 && (
 							<div>
-								<button type="button" className="mmwc-icon-btn" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)} aria-label={__('Previous page', 'merck-digital-media-to-webp-converter')}><Icon name="prev" /></button>
+								<button type="button" className="mmwc-icon-btn" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)} aria-label={__('Previous page', 'mdm-media-to-webp')}><Icon name="prev" /></button>
 								<span>{
 									/* translators: 1: current page, 2: number of pages */
-									sprintf(__('Page %1$d of %2$d', 'merck-digital-media-to-webp-converter'), page, data.totalPages)
+									sprintf(__('Page %1$d of %2$d', 'mdm-media-to-webp'), page, data.totalPages)
 								}</span>
-								<button type="button" className="mmwc-icon-btn" disabled={page >= data.totalPages || loading} onClick={() => setPage(page + 1)} aria-label={__('Next page', 'merck-digital-media-to-webp-converter')}><Icon name="next" /></button>
+								<button type="button" className="mmwc-icon-btn" disabled={page >= data.totalPages || loading} onClick={() => setPage(page + 1)} aria-label={__('Next page', 'mdm-media-to-webp')}><Icon name="next" /></button>
 							</div>
 						)}
 					</div>
@@ -140,10 +140,10 @@ export function ImagesTab({ bulkActive, revision, onConverted }: Props) {
 }
 
 function emptyText(view: ImageView, search: string): string {
-	if (search) return __('No images match your search.', 'merck-digital-media-to-webp-converter');
+	if (search) return __('No images match your search.', 'mdm-media-to-webp');
 	return view === 'pending'
-		? __('Nothing left to convert.', 'merck-digital-media-to-webp-converter')
-		: __('Converted images will be listed here.', 'merck-digital-media-to-webp-converter');
+		? __('Nothing left to convert.', 'mdm-media-to-webp')
+		: __('Converted images will be listed here.', 'mdm-media-to-webp');
 }
 
 function ImageRow({ image, busy, disabled, onConvert }: { image: ImageItem; busy: boolean; disabled: boolean; onConvert: () => void }) {
@@ -164,7 +164,7 @@ function ImageRow({ image, busy, disabled, onConvert }: { image: ImageItem; busy
 						<span>{`${formatBytes(image.originalBytes)} → ${formatBytes(image.webpBytes)}`}</span>
 						<small>{
 							/* translators: %d: number of files */
-							sprintf(_n('%d file', '%d files', image.fileCount, 'merck-digital-media-to-webp-converter'), image.fileCount)
+							sprintf(_n('%d file', '%d files', image.fileCount, 'mdm-media-to-webp'), image.fileCount)
 						}</small>
 					</>
 				)}
@@ -172,17 +172,17 @@ function ImageRow({ image, busy, disabled, onConvert }: { image: ImageItem; busy
 			</div>
 			<div className="mmwc-row-action">
 				{hasSizes && <SavedBadge percent={savedPercent(image.originalBytes, image.webpBytes)} />}
-				{converted && !hasSizes && <span className="mmwc-badge is-good">{__('Converted', 'merck-digital-media-to-webp-converter')}</span>}
-				{image.state === 'missing' && <span className="mmwc-badge is-warning">{__('File missing', 'merck-digital-media-to-webp-converter')}</span>}
+				{converted && !hasSizes && <span className="mmwc-badge is-good">{__('Converted', 'mdm-media-to-webp')}</span>}
+				{image.state === 'missing' && <span className="mmwc-badge is-warning">{__('File missing', 'mdm-media-to-webp')}</span>}
 				{image.state === 'pending' && (
 					<Button
 						busy={busy}
 						disabled={disabled}
 						onClick={onConvert}
 						/* translators: %s: image title */
-						aria-label={sprintf(__('Convert %s', 'merck-digital-media-to-webp-converter'), name)}
+						aria-label={sprintf(__('Convert %s', 'mdm-media-to-webp'), name)}
 					>
-						{__('Convert', 'merck-digital-media-to-webp-converter')}
+						{__('Convert', 'mdm-media-to-webp')}
 					</Button>
 				)}
 			</div>

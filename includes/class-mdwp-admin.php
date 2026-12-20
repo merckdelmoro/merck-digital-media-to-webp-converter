@@ -2,7 +2,7 @@
 /**
  * The admin screen: Media › Media to WebP.
  *
- * @package MerckDigitalMediaToWebPConverter
+ * @package MDWP_Media_To_WebP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,23 +12,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Adds the menu item and loads the React app (src/admin, compiled to build/admin).
  */
-class MDMWC_Admin {
+class MDWP_Admin {
 
-	const PAGE = 'merck-digital-media-to-webp-converter';
+	const PAGE = 'mdm-media-to-webp';
 
 	const DONATE_URL = 'https://paypal.me/MDelMoro';
 
 	/**
 	 * Settings.
 	 *
-	 * @var MDMWC_Settings
+	 * @var MDWP_Settings
 	 */
 	private $settings;
 
 	/**
 	 * Converter.
 	 *
-	 * @var MDMWC_Converter
+	 * @var MDWP_Converter
 	 */
 	private $converter;
 
@@ -42,10 +42,10 @@ class MDMWC_Admin {
 	/**
 	 * Constructor.
 	 *
-	 * @param MDMWC_Settings  $settings  Settings.
-	 * @param MDMWC_Converter $converter Converter.
+	 * @param MDWP_Settings  $settings  Settings.
+	 * @param MDWP_Converter $converter Converter.
 	 */
-	public function __construct( MDMWC_Settings $settings, MDMWC_Converter $converter ) {
+	public function __construct( MDWP_Settings $settings, MDWP_Converter $converter ) {
 		$this->settings  = $settings;
 		$this->converter = $converter;
 	}
@@ -55,8 +55,8 @@ class MDMWC_Admin {
 	 */
 	public function register_menu() {
 		$this->hook = (string) add_media_page(
-			__( 'Media to WebP', 'merck-digital-media-to-webp-converter' ),
-			__( 'Media to WebP', 'merck-digital-media-to-webp-converter' ),
+			__( 'Media to WebP', 'mdm-media-to-webp' ),
+			__( 'Media to WebP', 'mdm-media-to-webp' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render' )
@@ -71,11 +71,11 @@ class MDMWC_Admin {
 	 * @return string[]
 	 */
 	public function add_row_meta( $links, $file ) {
-		if ( plugin_basename( MDMWC_FILE ) === $file ) {
+		if ( plugin_basename( MDWP_FILE ) === $file ) {
 			$links[] = sprintf(
 				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 				esc_url( self::DONATE_URL ),
-				esc_html__( 'Donate', 'merck-digital-media-to-webp-converter' )
+				esc_html__( 'Donate', 'mdm-media-to-webp' )
 			);
 		}
 
@@ -88,7 +88,7 @@ class MDMWC_Admin {
 	 * @param string $hook Hook suffix of the current screen.
 	 */
 	public function enqueue_assets( $hook ) {
-		$asset_file = MDMWC_PATH . 'build/admin/index.asset.php';
+		$asset_file = MDWP_PATH . 'build/admin/index.asset.php';
 
 		if ( ! $this->hook || $hook !== $this->hook || ! file_exists( $asset_file ) ) {
 			return;
@@ -96,20 +96,20 @@ class MDMWC_Admin {
 
 		$asset = require $asset_file;
 
-		wp_enqueue_style( 'mmwc-admin', MDMWC_URL . 'build/admin/index.css', array(), $asset['version'] );
-		wp_style_add_data( 'mmwc-admin', 'rtl', 'replace' );
-		wp_enqueue_script( 'mmwc-admin', MDMWC_URL . 'build/admin/index.js', $asset['dependencies'], $asset['version'], true );
-		wp_set_script_translations( 'mmwc-admin', 'merck-digital-media-to-webp-converter' );
+		wp_enqueue_style( 'mdwp-admin', MDWP_URL . 'build/admin/index.css', array(), $asset['version'] );
+		wp_style_add_data( 'mdwp-admin', 'rtl', 'replace' );
+		wp_enqueue_script( 'mdwp-admin', MDWP_URL . 'build/admin/index.js', $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'mdwp-admin', 'mdm-media-to-webp' );
 
 		$data = array(
-			'version'   => MDMWC_VERSION,
+			'version'   => MDWP_VERSION,
 			'supported' => $this->converter->is_supported(),
 			'settings'  => $this->settings->get(),
 			'uploadUrl' => admin_url( 'media-new.php' ),
 			'donateUrl' => self::DONATE_URL,
 		);
 
-		wp_add_inline_script( 'mmwc-admin', 'window.mmwcAdmin = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		wp_add_inline_script( 'mdwp-admin', 'window.mdwpAdmin = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 
 	/**
@@ -120,11 +120,11 @@ class MDMWC_Admin {
 		<div class="wrap mmwc-wrap">
 			<hr class="wp-header-end">
 			<div id="mmwc-root">
-				<?php if ( file_exists( MDMWC_PATH . 'build/admin/index.js' ) ) : ?>
-					<p><?php esc_html_e( 'Loading Media to WebP Converter…', 'merck-digital-media-to-webp-converter' ); ?></p>
-					<noscript><p><?php esc_html_e( 'Media to WebP Converter needs JavaScript. Enable it in your browser, then reload this page.', 'merck-digital-media-to-webp-converter' ); ?></p></noscript>
+				<?php if ( file_exists( MDWP_PATH . 'build/admin/index.js' ) ) : ?>
+					<p><?php esc_html_e( 'Loading Media to WebP…', 'mdm-media-to-webp' ); ?></p>
+					<noscript><p><?php esc_html_e( 'Media to WebP needs JavaScript. Enable it in your browser, then reload this page.', 'mdm-media-to-webp' ); ?></p></noscript>
 				<?php else : ?>
-					<p><?php esc_html_e( 'The plugin is incomplete: its build folder is missing. Install it from the release zip, or run "npm install" and "npm run build".', 'merck-digital-media-to-webp-converter' ); ?></p>
+					<p><?php esc_html_e( 'The plugin is incomplete: its build folder is missing. Install it from the release zip, or run "npm install" and "npm run build".', 'mdm-media-to-webp' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</div>

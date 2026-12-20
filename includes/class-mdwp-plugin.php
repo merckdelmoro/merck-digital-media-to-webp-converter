@@ -2,7 +2,7 @@
 /**
  * Main plugin class: creates the parts and connects them to WordPress.
  *
- * @package MerckDigitalMediaToWebPConverter
+ * @package MDWP_Media_To_WebP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,19 +12,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin bootstrap.
  */
-class MDMWC_Plugin {
+class MDWP_Plugin {
 
 	/**
 	 * Single instance.
 	 *
-	 * @var MDMWC_Plugin|null
+	 * @var MDWP_Plugin|null
 	 */
 	private static $instance = null;
 
 	/**
 	 * Get instance.
 	 *
-	 * @return MDMWC_Plugin
+	 * @return MDWP_Plugin
 	 */
 	public static function instance() {
 		if ( null === self::$instance ) {
@@ -38,11 +38,11 @@ class MDMWC_Plugin {
 	 * Constructor.
 	 */
 	private function __construct() {
-		$settings  = new MDMWC_Settings();
-		$converter = new MDMWC_Converter( $settings );
-		$library   = new MDMWC_Library( $settings, $converter );
-		$rest      = new MDMWC_Rest( $settings, $converter, $library );
-		$admin     = new MDMWC_Admin( $settings, $converter );
+		$settings  = new MDWP_Settings();
+		$converter = new MDWP_Converter( $settings );
+		$library   = new MDWP_Library( $settings, $converter );
+		$rest      = new MDWP_Rest( $settings, $converter, $library );
+		$admin     = new MDWP_Admin( $settings, $converter );
 
 		add_action( 'init', array( $settings, 'register' ) );
 		add_action( 'rest_api_init', array( $rest, 'register_routes' ) );

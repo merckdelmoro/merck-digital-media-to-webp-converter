@@ -1,4 +1,4 @@
-// Shapes shared with the PHP side (includes/class-mdmwc-*.php).
+// Shapes shared with the PHP side (includes/class-mdwp-*.php).
 
 export type Settings = {
 	quality: number;

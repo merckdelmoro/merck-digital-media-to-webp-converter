@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+	<title>Media to WebP Converter</title>
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#3b7bf6"/>
+			<stop offset="1" stop-color="#1d4fc4"/>
+		</linearGradient>
+		<linearGradient id="card" x1="120" y1="124" x2="204" y2="196" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#ffffff"/>
+			<stop offset="1" stop-color="#e6eefc"/>
+		</linearGradient>
+		<clipPath id="cardClip">
+			<rect x="126" y="128" width="78" height="72" rx="16"/>
+		</clipPath>
+		<filter id="shadow" x="96" y="104" width="136" height="120" filterUnits="userSpaceOnUse">
+			<feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#061b36" flood-opacity=".32"/>
+		</filter>
+	</defs>
+
+	<!-- Background -->
+	<rect width="256" height="256" fill="url(#bg)"/>
+
+	<!-- Large original frame, open where the smaller WebP image sits -->
+	<path d="M204 100V78a22 22 0 0 0-22-22H74a22 22 0 0 0-22 22v100a22 22 0 0 0 22 22h22"
+		stroke="#fff" stroke-opacity=".55" stroke-width="12" stroke-linecap="round"/>
+
+	<!-- Shrink arrow from the large frame toward the small one -->
+	<path d="M86 90l30 30" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+	<path d="M90 122h28V94" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+	<!-- Smaller converted image -->
+	<g filter="url(#shadow)">
+		<rect x="126" y="128" width="78" height="72" rx="16" fill="url(#card)"/>
+	</g>
+	<circle cx="152" cy="153" r="8" fill="#2563eb" fill-opacity=".55"/>
+	<path d="M126 200v-14l26-26a7 7 0 0 1 10 0l18 18 6-6a7 7 0 0 1 10 0l8 8v20z"
+		fill="#2563eb" clip-path="url(#cardClip)"/>
+</svg>

@@ -37,10 +37,10 @@ const external_wp_i18n_namespaceObject = window["wp"]["i18n"];
 const external_wp_apiFetch_namespaceObject = window["wp"]["apiFetch"];
 var external_wp_apiFetch_default = /*#__PURE__*/__webpack_require__.n(external_wp_apiFetch_namespaceObject);
 ;// ./src/admin/api.ts
-// REST client (mmwc/v1, includes/class-mdmwc-rest.php). apiFetch adds WordPress' nonce.
+// REST client (mmwc/v1, includes/class-mdwp-rest.php). apiFetch adds WordPress' nonce.
 
 
-const env = window.mmwcAdmin ?? {
+const env = window.mdwpAdmin ?? {
   version: '',
   supported: true,
   uploadUrl: '',
@@ -72,7 +72,7 @@ async function call(path, method = 'GET', data) {
     });
   } catch (raw) {
     const body = raw;
-    throw new ApiError(body?.message || (0,external_wp_i18n_namespaceObject.__)('The server did not respond. Check your connection and try again.', 'merck-digital-media-to-webp-converter'), body?.data?.status);
+    throw new ApiError(body?.message || (0,external_wp_i18n_namespaceObject.__)('The server did not respond. Check your connection and try again.', 'mdm-media-to-webp'), body?.data?.status);
   }
 }
 const api = {
@@ -227,8 +227,8 @@ function SavedBadge({
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
     className: `mmwc-badge ${larger ? 'is-warning' : 'is-good'}`,
     children: larger
-    /* translators: %s: number, e.g. 12 */ ? (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s%% larger', 'merck-digital-media-to-webp-converter'), String(-percent))
-    /* translators: %s: number, e.g. 62 */ : (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s%% smaller', 'merck-digital-media-to-webp-converter'), String(percent))
+    /* translators: %s: number, e.g. 12 */ ? (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s%% larger', 'mdm-media-to-webp'), String(-percent))
+    /* translators: %s: number, e.g. 62 */ : (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s%% smaller', 'mdm-media-to-webp'), String(percent))
   });
 }
 /** A labelled on/off setting. */
@@ -374,7 +374,7 @@ function ImagesTab({
       setConverting(ids => ids.filter(other => other !== id));
     }
   };
-  const views = [['pending', (0,external_wp_i18n_namespaceObject.__)('To convert', 'merck-digital-media-to-webp-converter')], ['converted', (0,external_wp_i18n_namespaceObject.__)('Converted', 'merck-digital-media-to-webp-converter')]];
+  const views = [['pending', (0,external_wp_i18n_namespaceObject.__)('To convert', 'mdm-media-to-webp')], ['converted', (0,external_wp_i18n_namespaceObject.__)('Converted', 'mdm-media-to-webp')]];
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("section", {
     className: "mmwc-card mmwc-images",
     children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
@@ -382,7 +382,7 @@ function ImagesTab({
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("div", {
         className: "mmwc-segments",
         role: "group",
-        "aria-label": (0,external_wp_i18n_namespaceObject.__)('Show images', 'merck-digital-media-to-webp-converter'),
+        "aria-label": (0,external_wp_i18n_namespaceObject.__)('Show images', 'mdm-media-to-webp'),
         children: views.map(([key, label]) => /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("button", {
           type: "button",
           "aria-pressed": view === key,
@@ -396,20 +396,20 @@ function ImagesTab({
           size: 16
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
           className: "screen-reader-text",
-          children: (0,external_wp_i18n_namespaceObject.__)('Search images', 'merck-digital-media-to-webp-converter')
+          children: (0,external_wp_i18n_namespaceObject.__)('Search images', 'mdm-media-to-webp')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("input", {
           type: "search",
           value: searchText,
-          placeholder: (0,external_wp_i18n_namespaceObject.__)('Search images', 'merck-digital-media-to-webp-converter'),
+          placeholder: (0,external_wp_i18n_namespaceObject.__)('Search images', 'mdm-media-to-webp'),
           onChange: event => setSearchText(event.target.value)
         })]
       })]
     }), error && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
       tone: "error",
-      title: (0,external_wp_i18n_namespaceObject.__)('Images could not be loaded', 'merck-digital-media-to-webp-converter'),
+      title: (0,external_wp_i18n_namespaceObject.__)('Images could not be loaded', 'mdm-media-to-webp'),
       action: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
         onClick: () => void load(),
-        children: (0,external_wp_i18n_namespaceObject.__)('Try again', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Try again', 'mdm-media-to-webp')
       }),
       children: error
     }), !error && !data && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("div", {
@@ -441,26 +441,26 @@ function ImagesTab({
         className: "mmwc-pager",
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
           children: /* translators: %s: number of images */
-          (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%s image', '%s images', data.total, 'merck-digital-media-to-webp-converter'), data.total.toLocaleString())
+          (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%s image', '%s images', data.total, 'mdm-media-to-webp'), data.total.toLocaleString())
         }), data.totalPages > 1 && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("button", {
             type: "button",
             className: "mmwc-icon-btn",
             disabled: page <= 1 || loading,
             onClick: () => setPage(page - 1),
-            "aria-label": (0,external_wp_i18n_namespaceObject.__)('Previous page', 'merck-digital-media-to-webp-converter'),
+            "aria-label": (0,external_wp_i18n_namespaceObject.__)('Previous page', 'mdm-media-to-webp'),
             children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
               name: "prev"
             })
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
             children: /* translators: 1: current page, 2: number of pages */
-            (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Page %1$d of %2$d', 'merck-digital-media-to-webp-converter'), page, data.totalPages)
+            (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Page %1$d of %2$d', 'mdm-media-to-webp'), page, data.totalPages)
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("button", {
             type: "button",
             className: "mmwc-icon-btn",
             disabled: page >= data.totalPages || loading,
             onClick: () => setPage(page + 1),
-            "aria-label": (0,external_wp_i18n_namespaceObject.__)('Next page', 'merck-digital-media-to-webp-converter'),
+            "aria-label": (0,external_wp_i18n_namespaceObject.__)('Next page', 'mdm-media-to-webp'),
             children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
               name: "next"
             })
@@ -471,8 +471,8 @@ function ImagesTab({
   });
 }
 function emptyText(view, search) {
-  if (search) return (0,external_wp_i18n_namespaceObject.__)('No images match your search.', 'merck-digital-media-to-webp-converter');
-  return view === 'pending' ? (0,external_wp_i18n_namespaceObject.__)('Nothing left to convert.', 'merck-digital-media-to-webp-converter') : (0,external_wp_i18n_namespaceObject.__)('Converted images will be listed here.', 'merck-digital-media-to-webp-converter');
+  if (search) return (0,external_wp_i18n_namespaceObject.__)('No images match your search.', 'mdm-media-to-webp');
+  return view === 'pending' ? (0,external_wp_i18n_namespaceObject.__)('Nothing left to convert.', 'mdm-media-to-webp') : (0,external_wp_i18n_namespaceObject.__)('Converted images will be listed here.', 'mdm-media-to-webp');
 }
 function ImageRow({
   image,
@@ -508,7 +508,7 @@ function ImageRow({
           children: `${formatBytes(image.originalBytes)} → ${formatBytes(image.webpBytes)}`
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("small", {
           children: /* translators: %d: number of files */
-          (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%d file', '%d files', image.fileCount, 'merck-digital-media-to-webp-converter'), image.fileCount)
+          (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%d file', '%d files', image.fileCount, 'mdm-media-to-webp'), image.fileCount)
         })]
       }), !hasSizes && image.fileBytes > 0 && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         children: formatBytes(image.fileBytes)
@@ -519,17 +519,17 @@ function ImageRow({
         percent: savedPercent(image.originalBytes, image.webpBytes)
       }), converted && !hasSizes && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         className: "mmwc-badge is-good",
-        children: (0,external_wp_i18n_namespaceObject.__)('Converted', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Converted', 'mdm-media-to-webp')
       }), image.state === 'missing' && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         className: "mmwc-badge is-warning",
-        children: (0,external_wp_i18n_namespaceObject.__)('File missing', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('File missing', 'mdm-media-to-webp')
       }), image.state === 'pending' && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
         busy: busy,
         disabled: disabled,
         onClick: onConvert
         /* translators: %s: image title */,
-        "aria-label": (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Convert %s', 'merck-digital-media-to-webp-converter'), name),
-        children: (0,external_wp_i18n_namespaceObject.__)('Convert', 'merck-digital-media-to-webp-converter')
+        "aria-label": (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Convert %s', 'mdm-media-to-webp'), name),
+        children: (0,external_wp_i18n_namespaceObject.__)('Convert', 'mdm-media-to-webp')
       })]
     })]
   });
@@ -682,10 +682,10 @@ function OverviewTab(props) {
   if (error && !overview) {
     return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
       tone: "error",
-      title: (0,external_wp_i18n_namespaceObject.__)('Your library could not be loaded', 'merck-digital-media-to-webp-converter'),
+      title: (0,external_wp_i18n_namespaceObject.__)('Your library could not be loaded', 'mdm-media-to-webp'),
       action: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
         onClick: onRetry,
-        children: (0,external_wp_i18n_namespaceObject.__)('Try again', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Try again', 'mdm-media-to-webp')
       }),
       children: error
     });
@@ -700,12 +700,12 @@ function OverviewTab(props) {
       }) : /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(HeroSkeleton, {})
     }), !settings.replace_original && overview && overview.converted > 0 && !isActive(run) && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
       tone: "info",
-      title: (0,external_wp_i18n_namespaceObject.__)('Visitors still see the original images', 'merck-digital-media-to-webp-converter'),
+      title: (0,external_wp_i18n_namespaceObject.__)('Visitors still see the original images', 'mdm-media-to-webp'),
       action: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
         onClick: onOpenSettings,
-        children: (0,external_wp_i18n_namespaceObject.__)('Change this', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Change this', 'mdm-media-to-webp')
       }),
-      children: (0,external_wp_i18n_namespaceObject.__)('WebP copies are saved next to your originals, but your site does not use them yet.', 'merck-digital-media-to-webp-converter')
+      children: (0,external_wp_i18n_namespaceObject.__)('WebP copies are saved next to your originals, but your site does not use them yet.', 'mdm-media-to-webp')
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
       className: "mmwc-columns",
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
@@ -738,23 +738,23 @@ function heroText(overview) {
   const percent = savedPercent(originalBytes, webpBytes);
   if (countImages(overview) === 0) {
     return {
-      title: (0,external_wp_i18n_namespaceObject.__)('No images to convert yet', 'merck-digital-media-to-webp-converter'),
-      text: (0,external_wp_i18n_namespaceObject.__)('Upload a JPG or PNG to your Media Library and it will show up here.', 'merck-digital-media-to-webp-converter')
+      title: (0,external_wp_i18n_namespaceObject.__)('No images to convert yet', 'mdm-media-to-webp'),
+      text: (0,external_wp_i18n_namespaceObject.__)('Upload a JPG or PNG to your Media Library and it will show up here.', 'mdm-media-to-webp')
     };
   }
   const waiting = pending > 0
-  /* translators: %s: number of images */ ? (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%s image is ready to convert.', '%s images are ready to convert.', pending, 'merck-digital-media-to-webp-converter'), number(pending)) : (0,external_wp_i18n_namespaceObject.__)('Every image that can be converted is done.', 'merck-digital-media-to-webp-converter');
+  /* translators: %s: number of images */ ? (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%s image is ready to convert.', '%s images are ready to convert.', pending, 'mdm-media-to-webp'), number(pending)) : (0,external_wp_i18n_namespaceObject.__)('Every image that can be converted is done.', 'mdm-media-to-webp');
   if (converted > 0 && percent > 0) {
     /* translators: %s: number, e.g. 62 */
-    const smaller = (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Your converted images are %s%% smaller than the originals.', 'merck-digital-media-to-webp-converter'), number(percent));
+    const smaller = (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Your converted images are %s%% smaller than the originals.', 'mdm-media-to-webp'), number(percent));
     return {
       /* translators: %s: size, e.g. 38 MB */
-      title: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s lighter with WebP', 'merck-digital-media-to-webp-converter'), formatBytes(originalBytes - webpBytes)),
+      title: (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s lighter with WebP', 'mdm-media-to-webp'), formatBytes(originalBytes - webpBytes)),
       text: `${smaller} ${waiting}`
     };
   }
   return {
-    title: pending > 0 ? (0,external_wp_i18n_namespaceObject.__)('Make your images lighter', 'merck-digital-media-to-webp-converter') : (0,external_wp_i18n_namespaceObject.__)('Your library is up to date', 'merck-digital-media-to-webp-converter'),
+    title: pending > 0 ? (0,external_wp_i18n_namespaceObject.__)('Make your images lighter', 'mdm-media-to-webp') : (0,external_wp_i18n_namespaceObject.__)('Your library is up to date', 'mdm-media-to-webp'),
     text: waiting
   };
 }
@@ -768,12 +768,12 @@ function Hero({
 }) {
   const [confirming, setConfirming] = (0,external_wp_element_namespaceObject.useState)(false);
   const active = isActive(run);
-  const activeText = run.startOver ? (0,external_wp_i18n_namespaceObject.__)('You can stop at any time. Images that were not reached keep their current WebP version.', 'merck-digital-media-to-webp-converter') : (0,external_wp_i18n_namespaceObject.__)('You can stop at any time and continue later.', 'merck-digital-media-to-webp-converter');
+  const activeText = run.startOver ? (0,external_wp_i18n_namespaceObject.__)('You can stop at any time. Images that were not reached keep their current WebP version.', 'mdm-media-to-webp') : (0,external_wp_i18n_namespaceObject.__)('You can stop at any time and continue later.', 'mdm-media-to-webp');
   const {
     title,
     text
   } = active ? {
-    title: (0,external_wp_i18n_namespaceObject.__)('Converting your images', 'merck-digital-media-to-webp-converter'),
+    title: (0,external_wp_i18n_namespaceObject.__)('Converting your images', 'mdm-media-to-webp'),
     text: activeText
   } : heroText(overview);
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)(external_ReactJSXRuntime_namespaceObject.Fragment, {
@@ -788,24 +788,24 @@ function Hero({
       }), !active && countImages(overview) === 0 && env.uploadUrl && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("a", {
         className: "mmwc-btn is-primary",
         href: env.uploadUrl,
-        children: (0,external_wp_i18n_namespaceObject.__)('Upload images', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Upload images', 'mdm-media-to-webp')
       }), !active && (overview.pending > 0 || overview.withOriginal > 0) && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         className: "mmwc-hero-actions",
         children: [overview.withOriginal > overview.pending && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
           onClick: () => setConfirming(true),
           disabled: !env.supported,
-          children: (0,external_wp_i18n_namespaceObject.__)('Start over', 'merck-digital-media-to-webp-converter')
+          children: (0,external_wp_i18n_namespaceObject.__)('Start over', 'mdm-media-to-webp')
         }), overview.pending > 0 && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
           variant: "primary",
           onClick: onStart,
           disabled: !env.supported,
           children: /* translators: %s: number of images */
-          (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('Convert %s image', 'Convert %s images', overview.pending, 'merck-digital-media-to-webp-converter'), number(overview.pending))
+          (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('Convert %s image', 'Convert %s images', overview.pending, 'mdm-media-to-webp'), number(overview.pending))
         })]
       }), active && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
         onClick: onStop,
         busy: run.status === 'stopping',
-        children: run.status === 'stopping' ? (0,external_wp_i18n_namespaceObject.__)('Stopping…', 'merck-digital-media-to-webp-converter') : (0,external_wp_i18n_namespaceObject.__)('Stop', 'merck-digital-media-to-webp-converter')
+        children: run.status === 'stopping' ? (0,external_wp_i18n_namespaceObject.__)('Stopping…', 'mdm-media-to-webp') : (0,external_wp_i18n_namespaceObject.__)('Stop', 'mdm-media-to-webp')
       })]
     }), active && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Progress, {
       run: run
@@ -815,10 +815,10 @@ function Hero({
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(RunResult, {
       run: run
     }), confirming && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)(ConfirmDialog, {
-      title: (0,external_wp_i18n_namespaceObject.__)('Convert all images again?', 'merck-digital-media-to-webp-converter'),
-      confirmLabel: (0,external_wp_i18n_namespaceObject.__)('Start over', 'merck-digital-media-to-webp-converter'),
+      title: (0,external_wp_i18n_namespaceObject.__)('Convert all images again?', 'mdm-media-to-webp'),
+      confirmLabel: (0,external_wp_i18n_namespaceObject.__)('Start over', 'mdm-media-to-webp'),
       confirmVariant: settings.delete_original ? 'danger' : 'primary',
-      cancelLabel: (0,external_wp_i18n_namespaceObject.__)('Cancel', 'merck-digital-media-to-webp-converter'),
+      cancelLabel: (0,external_wp_i18n_namespaceObject.__)('Cancel', 'mdm-media-to-webp'),
       onConfirm: () => {
         setConfirming(false);
         onStartOver();
@@ -826,11 +826,11 @@ function Hero({
       onCancel: () => setConfirming(false),
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
         children: /* translators: 1: number of images, 2: quality from 1 to 100 */
-        (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%1$s image will be converted from its original JPG or PNG at quality %2$d, even if it was converted before.', '%1$s images will be converted from their original JPG or PNG at quality %2$d, including those converted before.', overview.withOriginal, 'merck-digital-media-to-webp-converter'), number(overview.withOriginal), settings.quality)
+        (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%1$s image will be converted from its original JPG or PNG at quality %2$d, even if it was converted before.', '%1$s images will be converted from their original JPG or PNG at quality %2$d, including those converted before.', overview.withOriginal, 'mdm-media-to-webp'), number(overview.withOriginal), settings.quality)
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-        children: (0,external_wp_i18n_namespaceObject.__)('Images whose original is no longer on the server are skipped and keep their WebP version.', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Images whose original is no longer on the server are skipped and keep their WebP version.', 'mdm-media-to-webp')
       }), settings.delete_original && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-        children: (0,external_wp_i18n_namespaceObject.__)('Your settings delete the full-size originals after converting. This cannot be undone, and those images cannot be converted again.', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Your settings delete the full-size originals after converting. This cannot be undone, and those images cannot be converted again.', 'mdm-media-to-webp')
       })]
     })]
   });
@@ -844,11 +844,11 @@ function WeightBars({
   const largest = Math.max(original, webp);
   const rows = [{
     key: 'original',
-    label: (0,external_wp_i18n_namespaceObject.__)('Originals', 'merck-digital-media-to-webp-converter'),
+    label: (0,external_wp_i18n_namespaceObject.__)('Originals', 'mdm-media-to-webp'),
     bytes: original
   }, {
     key: 'webp',
-    label: (0,external_wp_i18n_namespaceObject.__)('WebP', 'merck-digital-media-to-webp-converter'),
+    label: (0,external_wp_i18n_namespaceObject.__)('WebP', 'mdm-media-to-webp'),
     bytes: webp
   }];
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dl", {
@@ -878,13 +878,13 @@ function Progress({
 }) {
   const percent = progressPercent(run.done, run.total);
   const scanning = run.total === 0;
-  const label = scanning ? (0,external_wp_i18n_namespaceObject.__)('Looking through your library…', 'merck-digital-media-to-webp-converter')
-  /* translators: 1: images done, 2: images in total */ : (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s of %2$s images', 'merck-digital-media-to-webp-converter'), number(run.done), number(run.total));
+  const label = scanning ? (0,external_wp_i18n_namespaceObject.__)('Looking through your library…', 'mdm-media-to-webp')
+  /* translators: 1: images done, 2: images in total */ : (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%1$s of %2$s images', 'mdm-media-to-webp'), number(run.done), number(run.total));
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
     children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("div", {
       className: `mmwc-progress-track ${scanning ? 'is-scanning' : ''}`,
       role: "progressbar",
-      "aria-label": (0,external_wp_i18n_namespaceObject.__)('Conversion progress', 'merck-digital-media-to-webp-converter'),
+      "aria-label": (0,external_wp_i18n_namespaceObject.__)('Conversion progress', 'mdm-media-to-webp'),
       "aria-valuemin": 0,
       "aria-valuemax": 100,
       "aria-valuenow": scanning ? undefined : percent,
@@ -899,7 +899,7 @@ function Progress({
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         children: label
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
-        children: (0,external_wp_i18n_namespaceObject.__)('Keep this page open until it finishes.', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Keep this page open until it finishes.', 'mdm-media-to-webp')
       })]
     })]
   });
@@ -910,23 +910,23 @@ function RunResult({
   if (run.status === 'interrupted') {
     return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
       tone: "error",
-      title: (0,external_wp_i18n_namespaceObject.__)('The conversion was interrupted', 'merck-digital-media-to-webp-converter'),
-      children: `${run.message} ${(0,external_wp_i18n_namespaceObject.__)('Images already converted are safe.', 'merck-digital-media-to-webp-converter')}`
+      title: (0,external_wp_i18n_namespaceObject.__)('The conversion was interrupted', 'mdm-media-to-webp'),
+      children: `${run.message} ${(0,external_wp_i18n_namespaceObject.__)('Images already converted are safe.', 'mdm-media-to-webp')}`
     });
   }
   if (run.status !== 'finished' && run.status !== 'stopped') return null;
   const converted = run.done - run.failed;
   /* translators: %s: number of images */
-  let summary = (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%s image converted.', '%s images converted.', converted, 'merck-digital-media-to-webp-converter'), number(converted));
+  let summary = (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%s image converted.', '%s images converted.', converted, 'mdm-media-to-webp'), number(converted));
   if (run.failed > 0) {
     /* translators: %s: number of images */
-    summary += ` ${(0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%s image failed. The reason is listed below.', '%s images failed. The reasons are listed below.', run.failed, 'merck-digital-media-to-webp-converter'), number(run.failed))}`;
+    summary += ` ${(0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject._n)('%s image failed. The reason is listed below.', '%s images failed. The reasons are listed below.', run.failed, 'mdm-media-to-webp'), number(run.failed))}`;
   }
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("div", {
     role: "status",
     children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
       tone: run.failed > 0 ? 'warning' : 'success',
-      title: run.status === 'stopped' ? (0,external_wp_i18n_namespaceObject.__)('Conversion stopped', 'merck-digital-media-to-webp-converter') : (0,external_wp_i18n_namespaceObject.__)('Conversion finished', 'merck-digital-media-to-webp-converter'),
+      title: run.status === 'stopped' ? (0,external_wp_i18n_namespaceObject.__)('Conversion stopped', 'mdm-media-to-webp') : (0,external_wp_i18n_namespaceObject.__)('Conversion finished', 'mdm-media-to-webp'),
       children: summary
     })
   });
@@ -937,14 +937,14 @@ function Activity({
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("section", {
     className: "mmwc-card",
     children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
-      children: (0,external_wp_i18n_namespaceObject.__)('Activity', 'merck-digital-media-to-webp-converter')
+      children: (0,external_wp_i18n_namespaceObject.__)('Activity', 'mdm-media-to-webp')
     }), run.log.length === 0 ? /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
       className: "mmwc-empty",
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
         name: "image",
         size: 28
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-        children: isActive(run) ? (0,external_wp_i18n_namespaceObject.__)('Converted images will appear here.', 'merck-digital-media-to-webp-converter') : (0,external_wp_i18n_namespaceObject.__)('Start a conversion to see each image as it is processed.', 'merck-digital-media-to-webp-converter')
+        children: isActive(run) ? (0,external_wp_i18n_namespaceObject.__)('Converted images will appear here.', 'mdm-media-to-webp') : (0,external_wp_i18n_namespaceObject.__)('Start a conversion to see each image as it is processed.', 'mdm-media-to-webp')
       })]
     }) : /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("ul", {
       className: "mmwc-log",
@@ -961,7 +961,7 @@ function Activity({
           className: "mmwc-log-text",
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("strong", {
             children: /* translators: %d: attachment ID */
-            image?.title || (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Image #%d', 'merck-digital-media-to-webp-converter'), id)
+            image?.title || (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Image #%d', 'mdm-media-to-webp'), id)
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
             children: error ?? image?.webpName
           })]
@@ -986,21 +986,21 @@ function SupportCard({
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
       className: "mmwc-support-text",
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
-        children: (0,external_wp_i18n_namespaceObject.__)('Support this plugin', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Support this plugin', 'mdm-media-to-webp')
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-        children: (0,external_wp_i18n_namespaceObject.__)('Media to WebP Converter is free. A donation helps keep it updated.', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Media to WebP is free. A donation helps keep it updated.', 'mdm-media-to-webp')
       })]
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("a", {
       className: "mmwc-btn",
       href: url,
       target: "_blank",
       rel: "noopener noreferrer",
-      children: [(0,external_wp_i18n_namespaceObject.__)('Donate with PayPal', 'merck-digital-media-to-webp-converter'), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
+      children: [(0,external_wp_i18n_namespaceObject.__)('Donate with PayPal', 'mdm-media-to-webp'), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Icon, {
         name: "external",
         size: 16
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         className: "screen-reader-text",
-        children: (0,external_wp_i18n_namespaceObject.__)('(opens in a new tab)', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('(opens in a new tab)', 'mdm-media-to-webp')
       })]
     })]
   });
@@ -1008,12 +1008,12 @@ function SupportCard({
 function LibrarySummary({
   overview
 }) {
-  const rows = [[(0,external_wp_i18n_namespaceObject.__)('Converted', 'merck-digital-media-to-webp-converter'), overview?.converted], [(0,external_wp_i18n_namespaceObject.__)('To convert', 'merck-digital-media-to-webp-converter'), overview?.pending], [(0,external_wp_i18n_namespaceObject.__)('Uploaded as WebP', 'merck-digital-media-to-webp-converter'), overview?.native]];
-  if (overview && overview.missing > 0) rows.push([(0,external_wp_i18n_namespaceObject.__)('File missing', 'merck-digital-media-to-webp-converter'), overview.missing]);
+  const rows = [[(0,external_wp_i18n_namespaceObject.__)('Converted', 'mdm-media-to-webp'), overview?.converted], [(0,external_wp_i18n_namespaceObject.__)('To convert', 'mdm-media-to-webp'), overview?.pending], [(0,external_wp_i18n_namespaceObject.__)('Uploaded as WebP', 'mdm-media-to-webp'), overview?.native]];
+  if (overview && overview.missing > 0) rows.push([(0,external_wp_i18n_namespaceObject.__)('File missing', 'mdm-media-to-webp'), overview.missing]);
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("section", {
     className: "mmwc-card",
     children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
-      children: (0,external_wp_i18n_namespaceObject.__)('Library', 'merck-digital-media-to-webp-converter')
+      children: (0,external_wp_i18n_namespaceObject.__)('Library', 'mdm-media-to-webp')
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dl", {
       className: "mmwc-list",
       children: rows.map(([label, value]) => /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
@@ -1030,37 +1030,37 @@ function SettingsSummary({
   settings,
   onOpenSettings
 }) {
-  const on = (0,external_wp_i18n_namespaceObject.__)('On', 'merck-digital-media-to-webp-converter');
-  const off = (0,external_wp_i18n_namespaceObject.__)('Off', 'merck-digital-media-to-webp-converter');
-  let originals = (0,external_wp_i18n_namespaceObject.__)('In use', 'merck-digital-media-to-webp-converter');
-  if (settings.delete_original) originals = (0,external_wp_i18n_namespaceObject.__)('Replaced, deleted', 'merck-digital-media-to-webp-converter');else if (settings.replace_original) originals = (0,external_wp_i18n_namespaceObject.__)('Replaced, kept', 'merck-digital-media-to-webp-converter');
+  const on = (0,external_wp_i18n_namespaceObject.__)('On', 'mdm-media-to-webp');
+  const off = (0,external_wp_i18n_namespaceObject.__)('Off', 'mdm-media-to-webp');
+  let originals = (0,external_wp_i18n_namespaceObject.__)('In use', 'mdm-media-to-webp');
+  if (settings.delete_original) originals = (0,external_wp_i18n_namespaceObject.__)('Replaced, deleted', 'mdm-media-to-webp');else if (settings.replace_original) originals = (0,external_wp_i18n_namespaceObject.__)('Replaced, kept', 'mdm-media-to-webp');
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("section", {
     className: "mmwc-card",
     children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
-      children: (0,external_wp_i18n_namespaceObject.__)('Current setup', 'merck-digital-media-to-webp-converter')
+      children: (0,external_wp_i18n_namespaceObject.__)('Current setup', 'mdm-media-to-webp')
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("dl", {
       className: "mmwc-list",
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dt", {
-          children: (0,external_wp_i18n_namespaceObject.__)('Quality', 'merck-digital-media-to-webp-converter')
+          children: (0,external_wp_i18n_namespaceObject.__)('Quality', 'mdm-media-to-webp')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dd", {
           children: settings.quality
         })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dt", {
-          children: (0,external_wp_i18n_namespaceObject.__)('Convert new uploads', 'merck-digital-media-to-webp-converter')
+          children: (0,external_wp_i18n_namespaceObject.__)('Convert new uploads', 'mdm-media-to-webp')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dd", {
           children: settings.auto_convert ? on : off
         })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dt", {
-          children: (0,external_wp_i18n_namespaceObject.__)('All image sizes', 'merck-digital-media-to-webp-converter')
+          children: (0,external_wp_i18n_namespaceObject.__)('All image sizes', 'mdm-media-to-webp')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dd", {
           children: settings.convert_thumbnails ? on : off
         })]
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dt", {
-          children: (0,external_wp_i18n_namespaceObject.__)('Originals', 'merck-digital-media-to-webp-converter')
+          children: (0,external_wp_i18n_namespaceObject.__)('Originals', 'mdm-media-to-webp')
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("dd", {
           children: originals
         })]
@@ -1069,7 +1069,7 @@ function SettingsSummary({
       type: "button",
       className: "mmwc-link",
       onClick: onOpenSettings,
-      children: (0,external_wp_i18n_namespaceObject.__)('Edit settings', 'merck-digital-media-to-webp-converter')
+      children: (0,external_wp_i18n_namespaceObject.__)('Edit settings', 'mdm-media-to-webp')
     })]
   });
 }
@@ -1078,7 +1078,7 @@ function HeroSkeleton() {
     className: "mmwc-skeleton",
     children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
       className: "screen-reader-text",
-      children: (0,external_wp_i18n_namespaceObject.__)('Loading your library…', 'merck-digital-media-to-webp-converter')
+      children: (0,external_wp_i18n_namespaceObject.__)('Loading your library…', 'mdm-media-to-webp')
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("i", {
       style: {
         width: '42%',
@@ -1110,10 +1110,10 @@ function originalsOf(settings) {
   return settings.replace_original ? 'replace' : 'keep';
 }
 function qualityHint(quality) {
-  if (quality < 60) return (0,external_wp_i18n_namespaceObject.__)('Smallest files. Blur and blocks are likely to show.', 'merck-digital-media-to-webp-converter');
-  if (quality < 75) return (0,external_wp_i18n_namespaceObject.__)('Small files. Fine detail may look soft.', 'merck-digital-media-to-webp-converter');
-  if (quality <= 85) return (0,external_wp_i18n_namespaceObject.__)('Recommended. Small files that look like the original.', 'merck-digital-media-to-webp-converter');
-  return (0,external_wp_i18n_namespaceObject.__)('Larger files, with little visible gain for most photos.', 'merck-digital-media-to-webp-converter');
+  if (quality < 60) return (0,external_wp_i18n_namespaceObject.__)('Smallest files. Blur and blocks are likely to show.', 'mdm-media-to-webp');
+  if (quality < 75) return (0,external_wp_i18n_namespaceObject.__)('Small files. Fine detail may look soft.', 'mdm-media-to-webp');
+  if (quality <= 85) return (0,external_wp_i18n_namespaceObject.__)('Recommended. Small files that look like the original.', 'mdm-media-to-webp');
+  return (0,external_wp_i18n_namespaceObject.__)('Larger files, with little visible gain for most photos.', 'mdm-media-to-webp');
 }
 function SettingsTab({
   draft,
@@ -1152,23 +1152,23 @@ function SettingsTab({
   };
   const choices = [{
     value: 'keep',
-    label: (0,external_wp_i18n_namespaceObject.__)('Keep using the originals', 'merck-digital-media-to-webp-converter'),
-    help: (0,external_wp_i18n_namespaceObject.__)('WebP copies are saved next to them. Nothing changes on your site.', 'merck-digital-media-to-webp-converter')
+    label: (0,external_wp_i18n_namespaceObject.__)('Keep using the originals', 'mdm-media-to-webp'),
+    help: (0,external_wp_i18n_namespaceObject.__)('WebP copies are saved next to them. Nothing changes on your site.', 'mdm-media-to-webp')
   }, {
     value: 'replace',
-    label: (0,external_wp_i18n_namespaceObject.__)('Use WebP, keep the originals as backup', 'merck-digital-media-to-webp-converter'),
-    help: (0,external_wp_i18n_namespaceObject.__)('The Media Library switches to the WebP files. The originals stay on the server.', 'merck-digital-media-to-webp-converter')
+    label: (0,external_wp_i18n_namespaceObject.__)('Use WebP, keep the originals as backup', 'mdm-media-to-webp'),
+    help: (0,external_wp_i18n_namespaceObject.__)('The Media Library switches to the WebP files. The originals stay on the server.', 'mdm-media-to-webp')
   }, {
     value: 'delete',
-    label: (0,external_wp_i18n_namespaceObject.__)('Use WebP, delete the full-size originals', 'merck-digital-media-to-webp-converter'),
-    help: (0,external_wp_i18n_namespaceObject.__)('Frees up space. Deleted files cannot be restored by this plugin.', 'merck-digital-media-to-webp-converter')
+    label: (0,external_wp_i18n_namespaceObject.__)('Use WebP, delete the full-size originals', 'mdm-media-to-webp'),
+    help: (0,external_wp_i18n_namespaceObject.__)('Frees up space. Deleted files cannot be restored by this plugin.', 'mdm-media-to-webp')
   }];
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("form", {
     className: "mmwc-settings",
     onSubmit: submit,
     children: [locked && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
       tone: "info",
-      children: (0,external_wp_i18n_namespaceObject.__)('Settings are locked while images are being converted.', 'merck-digital-media-to-webp-converter')
+      children: (0,external_wp_i18n_namespaceObject.__)('Settings are locked while images are being converted.', 'mdm-media-to-webp')
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("fieldset", {
       className: "mmwc-fieldset",
       disabled: locked || saving,
@@ -1178,9 +1178,9 @@ function SettingsTab({
           className: "mmwc-setting-head",
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
             id: "mmwc-quality-label",
-            children: (0,external_wp_i18n_namespaceObject.__)('Quality', 'merck-digital-media-to-webp-converter')
+            children: (0,external_wp_i18n_namespaceObject.__)('Quality', 'mdm-media-to-webp')
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-            children: (0,external_wp_i18n_namespaceObject.__)('Applies to images converted from now on.', 'merck-digital-media-to-webp-converter')
+            children: (0,external_wp_i18n_namespaceObject.__)('Applies to images converted from now on.', 'mdm-media-to-webp')
           })]
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           className: "mmwc-quality",
@@ -1212,21 +1212,21 @@ function SettingsTab({
         children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           className: "mmwc-setting-head",
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
-            children: (0,external_wp_i18n_namespaceObject.__)('What to convert', 'merck-digital-media-to-webp-converter')
+            children: (0,external_wp_i18n_namespaceObject.__)('What to convert', 'mdm-media-to-webp')
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-            children: (0,external_wp_i18n_namespaceObject.__)('JPG and PNG images.', 'merck-digital-media-to-webp-converter')
+            children: (0,external_wp_i18n_namespaceObject.__)('JPG and PNG images.', 'mdm-media-to-webp')
           })]
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Toggle, {
-            label: (0,external_wp_i18n_namespaceObject.__)('Convert new uploads', 'merck-digital-media-to-webp-converter'),
-            help: (0,external_wp_i18n_namespaceObject.__)('Images are converted as soon as you upload them.', 'merck-digital-media-to-webp-converter'),
+            label: (0,external_wp_i18n_namespaceObject.__)('Convert new uploads', 'mdm-media-to-webp'),
+            help: (0,external_wp_i18n_namespaceObject.__)('Images are converted as soon as you upload them.', 'mdm-media-to-webp'),
             checked: draft.auto_convert,
             onChange: value => set({
               auto_convert: value
             })
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Toggle, {
-            label: (0,external_wp_i18n_namespaceObject.__)('Convert all image sizes', 'merck-digital-media-to-webp-converter'),
-            help: (0,external_wp_i18n_namespaceObject.__)('Includes the thumbnail, medium, large and other sizes WordPress creates.', 'merck-digital-media-to-webp-converter'),
+            label: (0,external_wp_i18n_namespaceObject.__)('Convert all image sizes', 'mdm-media-to-webp'),
+            help: (0,external_wp_i18n_namespaceObject.__)('Includes the thumbnail, medium, large and other sizes WordPress creates.', 'mdm-media-to-webp'),
             checked: draft.convert_thumbnails,
             onChange: value => set({
               convert_thumbnails: value
@@ -1239,9 +1239,9 @@ function SettingsTab({
           className: "mmwc-setting-head",
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h2", {
             id: "mmwc-originals-label",
-            children: (0,external_wp_i18n_namespaceObject.__)('Original images', 'merck-digital-media-to-webp-converter')
+            children: (0,external_wp_i18n_namespaceObject.__)('Original images', 'mdm-media-to-webp')
           }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-            children: (0,external_wp_i18n_namespaceObject.__)('Choose which files your site uses after a conversion.', 'merck-digital-media-to-webp-converter')
+            children: (0,external_wp_i18n_namespaceObject.__)('Choose which files your site uses after a conversion.', 'mdm-media-to-webp')
           })]
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
           className: "mmwc-choices",
@@ -1264,38 +1264,38 @@ function SettingsTab({
             })]
           }, choice.value)), draft.replace_original && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
             tone: draft.delete_original ? 'warning' : 'info',
-            children: draft.delete_original ? (0,external_wp_i18n_namespaceObject.__)('Posts and themes that link directly to a full-size JPG or PNG will show a broken image. Back up your uploads folder first.', 'merck-digital-media-to-webp-converter') : (0,external_wp_i18n_namespaceObject.__)('Images already placed in posts may keep their old link, and so keep showing the original.', 'merck-digital-media-to-webp-converter')
+            children: draft.delete_original ? (0,external_wp_i18n_namespaceObject.__)('Posts and themes that link directly to a full-size JPG or PNG will show a broken image. Back up your uploads folder first.', 'mdm-media-to-webp') : (0,external_wp_i18n_namespaceObject.__)('Images already placed in posts may keep their old link, and so keep showing the original.', 'mdm-media-to-webp')
           })]
         })]
       })]
     }), error && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
       tone: "error",
-      title: (0,external_wp_i18n_namespaceObject.__)('Settings were not saved', 'merck-digital-media-to-webp-converter'),
+      title: (0,external_wp_i18n_namespaceObject.__)('Settings were not saved', 'mdm-media-to-webp'),
       children: error
     }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
       className: `mmwc-savebar ${dirty ? 'is-dirty' : ''}`,
       children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("span", {
         role: "status",
-        children: dirty ? (0,external_wp_i18n_namespaceObject.__)('You have unsaved changes.', 'merck-digital-media-to-webp-converter') : (0,external_wp_i18n_namespaceObject.__)('All changes saved.', 'merck-digital-media-to-webp-converter')
+        children: dirty ? (0,external_wp_i18n_namespaceObject.__)('You have unsaved changes.', 'mdm-media-to-webp') : (0,external_wp_i18n_namespaceObject.__)('All changes saved.', 'mdm-media-to-webp')
       }), dirty && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
         onClick: () => onChange(saved),
         disabled: saving,
-        children: (0,external_wp_i18n_namespaceObject.__)('Discard', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Discard', 'mdm-media-to-webp')
       }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Button, {
         type: "submit",
         variant: "primary",
         busy: saving,
         disabled: !dirty || locked,
-        children: (0,external_wp_i18n_namespaceObject.__)('Save changes', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('Save changes', 'mdm-media-to-webp')
       })]
     }), confirming && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(ConfirmDialog, {
-      title: (0,external_wp_i18n_namespaceObject.__)('Delete originals after converting?', 'merck-digital-media-to-webp-converter'),
-      confirmLabel: (0,external_wp_i18n_namespaceObject.__)('Turn on deletion', 'merck-digital-media-to-webp-converter'),
-      cancelLabel: (0,external_wp_i18n_namespaceObject.__)('Cancel', 'merck-digital-media-to-webp-converter'),
+      title: (0,external_wp_i18n_namespaceObject.__)('Delete originals after converting?', 'mdm-media-to-webp'),
+      confirmLabel: (0,external_wp_i18n_namespaceObject.__)('Turn on deletion', 'mdm-media-to-webp'),
+      cancelLabel: (0,external_wp_i18n_namespaceObject.__)('Cancel', 'mdm-media-to-webp'),
       onConfirm: () => void save(),
       onCancel: () => setConfirming(false),
       children: /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-        children: (0,external_wp_i18n_namespaceObject.__)('From now on, the full-size JPG or PNG is deleted as soon as its WebP version is saved. This cannot be undone, so make sure you have a backup.', 'merck-digital-media-to-webp-converter')
+        children: (0,external_wp_i18n_namespaceObject.__)('From now on, the full-size JPG or PNG is deleted as soon as its WebP version is saved. This cannot be undone, so make sure you have a backup.', 'mdm-media-to-webp')
       })
     })]
   });
@@ -1359,9 +1359,9 @@ function App() {
     void loadOverview();
   };
   const labels = {
-    overview: (0,external_wp_i18n_namespaceObject.__)('Overview', 'merck-digital-media-to-webp-converter'),
-    images: (0,external_wp_i18n_namespaceObject.__)('Images', 'merck-digital-media-to-webp-converter'),
-    settings: (0,external_wp_i18n_namespaceObject.__)('Settings', 'merck-digital-media-to-webp-converter')
+    overview: (0,external_wp_i18n_namespaceObject.__)('Overview', 'mdm-media-to-webp'),
+    images: (0,external_wp_i18n_namespaceObject.__)('Images', 'mdm-media-to-webp'),
+    settings: (0,external_wp_i18n_namespaceObject.__)('Settings', 'mdm-media-to-webp')
   };
   return /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
     className: "mmwc-app",
@@ -1373,14 +1373,14 @@ function App() {
           className: "mmwc-brand",
           children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Logo, {}), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsxs)("div", {
             children: [/*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("h1", {
-              children: (0,external_wp_i18n_namespaceObject.__)('Media to WebP Converter', 'merck-digital-media-to-webp-converter')
+              children: (0,external_wp_i18n_namespaceObject.__)('Media to WebP', 'mdm-media-to-webp')
             }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("p", {
-              children: (0,external_wp_i18n_namespaceObject.__)('by Merck Digital', 'merck-digital-media-to-webp-converter')
+              children: (0,external_wp_i18n_namespaceObject.__)('by Merck Del Moro', 'mdm-media-to-webp')
             })]
           })]
         }), /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("nav", {
           className: "mmwc-tabs",
-          "aria-label": (0,external_wp_i18n_namespaceObject.__)('Media to WebP Converter sections', 'merck-digital-media-to-webp-converter'),
+          "aria-label": (0,external_wp_i18n_namespaceObject.__)('Media to WebP sections', 'mdm-media-to-webp'),
           children: TABS.map(key => /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)("a", {
             href: `#${key}`,
             "aria-current": tab === key ? 'page' : undefined,
@@ -1392,8 +1392,8 @@ function App() {
       className: "mmwc-inner mmwc-main",
       children: [!env.supported && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(Notice, {
         tone: "error",
-        title: (0,external_wp_i18n_namespaceObject.__)('This server cannot create WebP files', 'merck-digital-media-to-webp-converter'),
-        children: (0,external_wp_i18n_namespaceObject.__)('Ask your host to enable WebP support in the GD or Imagick PHP extension, then reload this page.', 'merck-digital-media-to-webp-converter')
+        title: (0,external_wp_i18n_namespaceObject.__)('This server cannot create WebP files', 'mdm-media-to-webp'),
+        children: (0,external_wp_i18n_namespaceObject.__)('Ask your host to enable WebP support in the GD or Imagick PHP extension, then reload this page.', 'mdm-media-to-webp')
       }), tab === 'overview' && /*#__PURE__*/(0,external_ReactJSXRuntime_namespaceObject.jsx)(OverviewTab, {
         overview: overview,
         error: error,

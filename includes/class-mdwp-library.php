@@ -2,7 +2,7 @@
 /**
  * Media Library queries.
  *
- * @package MerckDigitalMediaToWebPConverter
+ * @package MDWP_Media_To_WebP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,31 +18,31 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   missing    Its file is not on the server.
  *   native     Was uploaded as WebP.
  */
-class MDMWC_Library {
+class MDWP_Library {
 
 	const CHUNK = 500;
 
 	/**
 	 * Settings.
 	 *
-	 * @var MDMWC_Settings
+	 * @var MDWP_Settings
 	 */
 	private $settings;
 
 	/**
 	 * Converter.
 	 *
-	 * @var MDMWC_Converter
+	 * @var MDWP_Converter
 	 */
 	private $converter;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param MDMWC_Settings  $settings  Settings.
-	 * @param MDMWC_Converter $converter Converter.
+	 * @param MDWP_Settings  $settings  Settings.
+	 * @param MDWP_Converter $converter Converter.
 	 */
-	public function __construct( MDMWC_Settings $settings, MDMWC_Converter $converter ) {
+	public function __construct( MDWP_Settings $settings, MDWP_Converter $converter ) {
 		$this->settings  = $settings;
 		$this->converter = $converter;
 	}
@@ -116,7 +116,7 @@ class MDMWC_Library {
 		$args     = array(
 			'post_type'      => 'attachment',
 			'post_status'    => 'inherit',
-			'post_mime_type' => MDMWC_Converter::SOURCE_TYPES,
+			'post_mime_type' => MDWP_Converter::SOURCE_TYPES,
 			'posts_per_page' => $per_page,
 			'paged'          => $page,
 			'orderby'        => array(
@@ -130,12 +130,12 @@ class MDMWC_Library {
 		}
 
 		if ( 'converted' === $view ) {
-			$args['meta_key']       = MDMWC_Converter::META_FILE; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One page, admin only.
-			$args['post_mime_type'] = $settings['replace_original'] ? 'image/webp' : array_merge( MDMWC_Converter::SOURCE_TYPES, array( 'image/webp' ) );
+			$args['meta_key']       = MDWP_Converter::META_FILE; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One page, admin only.
+			$args['post_mime_type'] = $settings['replace_original'] ? 'image/webp' : array_merge( MDWP_Converter::SOURCE_TYPES, array( 'image/webp' ) );
 		} elseif ( ! $settings['replace_original'] ) {
 			$args['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- One page, admin only.
 				array(
-					'key'     => MDMWC_Converter::META_FILE,
+					'key'     => MDWP_Converter::META_FILE,
 					'compare' => 'NOT EXISTS',
 				),
 			);
@@ -177,7 +177,7 @@ class MDMWC_Library {
 			'originalBytes' => $sizes['originalBytes'],
 			'webpBytes'     => $sizes['webpBytes'],
 			'fileCount'     => $sizes['fileCount'],
-			'error'         => (string) get_post_meta( $id, MDMWC_Converter::META_ERROR, true ),
+			'error'         => (string) get_post_meta( $id, MDWP_Converter::META_ERROR, true ),
 		);
 	}
 
@@ -204,7 +204,7 @@ class MDMWC_Library {
 		$webp = $this->converter->get_webp_path( $id );
 
 		if ( 'image/webp' === $mime ) {
-			if ( ! get_post_meta( $id, MDMWC_Converter::META_FILE, true ) ) {
+			if ( ! get_post_meta( $id, MDWP_Converter::META_FILE, true ) ) {
 				return 'native';
 			}
 			return $webp ? 'converted' : 'missing';
@@ -227,7 +227,7 @@ class MDMWC_Library {
 	 */
 	private function each_image( callable $callback ) {
 		$groups = array(
-			array( 'image/jpeg', MDMWC_Converter::SOURCE_TYPES ),
+			array( 'image/jpeg', MDWP_Converter::SOURCE_TYPES ),
 			array( 'image/webp', array( 'image/webp' ) ),
 		);
 
